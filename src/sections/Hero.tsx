@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Download, Github, Linkedin, Mail, ShieldCheck, Smartphone } from 'lucide-react';
+import { ArrowDown, Download, Github, Linkedin, Mail, ShieldCheck } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import ShareButton from '../components/ShareButton';
 import { HERO_METRICS, SITE_INFO } from '../data/portfolioData';
@@ -260,25 +260,7 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Floating Micro Feature Badge 1 */}
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="absolute -bottom-1 right-0 sm:-bottom-2 sm:-left-3 sm:right-auto px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-full sm:rounded-xl bg-surface-container-lowest border border-outline-variant/80 shadow-md flex items-center gap-2 cursor-default"
-              >
-                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
-                  <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                </div>
-                <div className="flex flex-col text-left">
-                  <span className="font-label text-[11px] sm:text-xs font-bold text-on-surface leading-tight">
-                    Flutter 3.x
-                  </span>
-                  <span className="hidden sm:block font-mono text-[10px] text-on-surface-variant leading-tight">
-                    Dart 3 Native
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* Floating Micro Feature Badge 2 (Desktop/Tablet) */}
+              {/* Floating Micro Feature Badge (Desktop/Tablet) */}
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 className="hidden sm:flex absolute top-3 -right-3 px-4 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/80 shadow-md items-center gap-2.5 cursor-default"
