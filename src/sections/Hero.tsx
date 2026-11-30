@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Download, Github, Linkedin, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowDown, Download, Github, Linkedin, Mail } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import ShareButton from '../components/ShareButton';
 import { HERO_METRICS, SITE_INFO } from '../data/portfolioData';
@@ -250,33 +250,15 @@ export default function Hero() {
               <div className="relative w-[168px] h-[168px] sm:w-72 sm:h-72 lg:w-[304px] lg:h-[304px] rounded-full overflow-hidden p-1.5 sm:p-2 bg-gradient-to-tr from-primary via-primary-container to-secondary-container shadow-xl flex items-center justify-center group">
                 <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-primary-container/55 via-surface-container-low to-surface-container-lowest flex items-center justify-center relative border-2 border-surface-container-lowest">
                   <img
-                    src={`${import.meta.env.BASE_URL}profile.webp`}
+                    src={`${import.meta.env.BASE_URL}hero-portrait.webp`}
                     alt="Momen Salman — Flutter & Mobile App Developer"
                     loading="eager"
                     fetchPriority="high"
                     decoding="async"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
               </div>
-
-              {/* Floating Micro Feature Badge (Desktop/Tablet) */}
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="hidden sm:flex absolute top-3 -right-3 px-4 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/80 shadow-md items-center gap-2.5 cursor-default"
-              >
-                <div className="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <div className="flex flex-col text-left">
-                  <span className="font-label text-xs font-bold text-on-surface leading-tight">
-                    Clean Arch
-                  </span>
-                  <span className="font-mono text-[10px] text-on-surface-variant leading-tight">
-                    BLoC &amp; Provider
-                  </span>
-                </div>
-              </motion.div>
             </div>
           </motion.div>
         </div>
