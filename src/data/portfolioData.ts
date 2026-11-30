@@ -128,7 +128,7 @@ export const HERO_METRICS: HeroMetric[] = [
   { value: '2+', label: 'Years Experience', accent: 'primary' },
   { value: '5+', label: 'Projects Built', accent: 'secondary', href: '#projects' },
   { value: '3+', label: 'Certifications', accent: 'primary', href: '#certifications' },
-  { value: '100+', label: 'Quran Reciters', accent: 'terra', href: '#projects' },
+  { value: '100+', label: 'Users', accent: 'terra', href: '#projects' },
 ];
 
 export const GEO_HUBS = [
@@ -380,12 +380,12 @@ export const PROJECTS: ProjectItem[] = [
     arabicTitle: 'خليك مؤمن',
     subtitle: 'Islamic Audio Hub',
     statusTag: 'Published on Google Play',
-    badgeText: '100+ Reciters',
+    badgeText: '100+ Users',
     description:
       'A comprehensive Islamic audio platform built with Flutter featuring Quran recitation, prayer times, Adhan scheduling, live radio, daily Azkar, and a Qibla compass with full Arabic/English localization.',
     tech: ['Flutter', 'Dart', 'Provider', 'Hive NoSQL'],
     features: [
-      'Quran recitation with 100+ reciters',
+      'Quran recitation with 100+ users',
       'Prayer times & Adhan scheduler',
       'Daily Azkar with interactive counters',
       'Qibla compass & live Islamic radio',
