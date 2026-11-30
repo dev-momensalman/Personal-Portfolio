@@ -1,22 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
 :root {
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-back: cubic-bezier(0.68, -0.6, 0.32, 1.6);
-  --spring-snappy: spring(1, 100, 15, 0);
-
-  --background: #f5fafd;
-  --foreground: #171c1f;
-  --primary: #00677d;
-  --primary-container: #00b4d8;
-  --on-surface: #171c1f;
-  --on-surface-variant: #3d494d;
-  --outline-variant: #bcc9ce;
-  --glass-border: rgba(188, 201, 206, 0.4);
-  --border: #bcc9ce;
-  --input: #e3e9ec;
-  --ring: #00677d;
-  --radius: 0.5rem;
+  --background: #faf8f5;
+  --foreground: #232826;
+  --primary: #4a7c59;
+  --primary-dark: #365c41;
+  --primary-container: #d8e8dc;
+  --border: #d2ccc0;
+  --input: #f4f0e9;
+  --ring: #4a7c59;
+  --radius: 0.75rem;
 }
 
 @tailwind base;
@@ -25,193 +17,133 @@
 
 @layer base {
   * {
-    border-color: var(--outline-variant);
+    border-color: #d2ccc0;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    background-color: #f5fafd;
-    color: #171c1f;
-    font-family: 'Inter', sans-serif;
+    background-color: #faf8f5;
+    color: #232826;
+    font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
-  }
-
-  @media (pointer: fine) {
-    * {
-      cursor: none !important;
-    }
-
-    a,
-    button,
-    [role="button"] {
-      cursor: none !important;
-    }
+    overscroll-behavior-y: none;
   }
 }
 
 @layer utilities {
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #00677d 0%, #00b4d8 100%);
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.35rem);
   }
 
-  .gradient-bg {
-    background: linear-gradient(135deg, #00677d 0%, #00b4d8 100%);
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
   }
 
-  .gradient-border {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .glow-aura {
+    box-shadow: 0 0 16px -2px rgba(74, 124, 89, 0.28);
+  }
+
+  .btn-shimmer {
     position: relative;
+    overflow: hidden;
   }
 
-  .gradient-border::before {
+  .btn-shimmer::after {
     content: '';
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, #00677d 0%, #00b4d8 100%);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(
+      60deg,
+      rgba(255, 255, 255, 0) 10%,
+      rgba(255, 255, 255, 0.24) 50%,
+      rgba(255, 255, 255, 0) 90%
+    );
+    transform: rotate(25deg);
+    transition: transform 0.75s ease;
+    pointer-events: none;
   }
 
-  .glass {
-    @apply backdrop-blur-xl border border-[#bcc9ce]/40;
-    background: rgba(255, 255, 255, 0.75);
-    box-shadow: 0 10px 30px -10px rgba(0, 180, 216, 0.08);
-    transition: background 0.3s var(--ease-out-expo), border-color 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
+  .btn-shimmer:hover::after {
+    transform: translateX(380%) rotate(25deg);
   }
 
-  .glass-hover:hover {
-    background: rgba(255, 255, 255, 0.95);
-    border-color: rgba(0, 180, 216, 0.5);
-    box-shadow: 0 15px 35px -10px rgba(0, 180, 216, 0.18);
+  .tech-tag {
+    transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1),
+      background-color 0.2s cubic-bezier(0.2, 0, 0, 1),
+      color 0.2s cubic-bezier(0.2, 0, 0, 1),
+      border-color 0.2s cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1);
   }
 
-  .glow {
-    box-shadow: 0 0 30px rgba(0, 180, 216, 0.25);
-    transition: box-shadow 0.4s var(--ease-out-expo);
-  }
-
-  .glow:hover {
-    box-shadow: 0 0 50px rgba(0, 180, 216, 0.45);
-  }
-
-  .text-balance {
-    text-wrap: balance;
+  .tech-tag:hover {
+    transform: translateY(-2px) scale(1.03);
+    background-color: #d8e8dc;
+    color: #183321;
+    border-color: rgba(74, 124, 89, 0.45);
+    box-shadow: 0 3px 8px -2px rgba(74, 124, 89, 0.18);
   }
 }
 
 /* Mobile Performance & Smooth Scrolling */
 @media (max-width: 768px) {
-  /* Disable expensive continuous backdrop-filters on mobile screens to save GPU memory and eliminate scrolling lag */
   .backdrop-blur-md,
-  .backdrop-blur-xl,
-  .backdrop-blur-lg,
-  .backdrop-blur-2xl,
-  .glass {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+  .backdrop-blur-xl {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
-  /* Defer rendering of offscreen sections until scrolled near */
-  #about,
-  #skills,
-  #experience,
-  #projects,
-  #contact {
-    content-visibility: auto;
-    contain-intrinsic-size: 1px 650px;
-  }
-
-  /* Enforce smooth GPU composite layer */
   * {
     -webkit-tap-highlight-color: transparent;
   }
 }
 
-/* Custom scrollbar */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-spin,
+  .animate-ping,
+  .animate-pulse,
+  .animate-float-slow {
+    animation: none !important;
+  }
+
+  .btn-shimmer::after {
+    display: none;
+  }
+}
+
+/* Custom warm Terra scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f5fafd;
+  background: #faf8f5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #bcc9ce;
-  border-radius: 4px;
+  background: #d2ccc0;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00b4d8;
+  background: #4a7c59;
 }
-
-/* Animation keyframes */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(0, 180, 216, 0.25);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(0, 180, 216, 0.5);
-  }
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-/* Wavy/Squiggly Progress Indicator - Google Play Smooth Sine Wave */
-
-@keyframes wavy-rotate {
-  0% {
-    transform: rotate(-90deg);
-  }
-  100% {
-    transform: rotate(270deg);
-  }
-}
-
-@keyframes wavy-progress {
-  0% {
-    stroke-dashoffset: 660;
-  }
-  50% {
-    stroke-dashoffset: 0;
-  }
-  100% {
-    stroke-dashoffset: 660;
-  }
-}
-
-.wavy-spinner-rotate {
-  transform-origin: center center;
-  animation: wavy-rotate 16s linear infinite;
-}
-
-.wavy-progress-circle {
-  stroke-dasharray: 660;
-  stroke-dashoffset: 660;
-  animation: wavy-progress 6s ease-in-out infinite;
-  transform-origin: center center;
-}
-
-

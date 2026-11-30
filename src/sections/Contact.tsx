@@ -1,306 +1,351 @@
-import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
-import { Mail, Phone, MapPin, Linkedin, Send, ArrowUpRight, MessageSquare } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Mail, MapPin, Linkedin, Send, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { toast } from 'sonner';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import ShareButton from '../components/ShareButton';
-
-const contactInfo = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'momensalman.dev@gmail.com',
-    href: 'mailto:momensalman.dev@gmail.com',
-    color: '#00677d',
-  },
-  {
-    icon: WhatsAppIcon,
-    label: 'WhatsApp',
-    value: '+20 11 01029309',
-    href: 'https://wa.me/201101029309',
-    color: '#25D366',
-  },
-  {
-    icon: Phone,
-    label: 'Phone',
-    value: '+20 11 01029309',
-    href: 'tel:+201101029309',
-    color: '#00b4d8',
-  },
-  {
-    icon: MapPin,
-    label: 'Location',
-    value: 'Red Sea, Egypt',
-    href: '#',
-    color: '#00677d',
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/momensalman',
-    href: 'https://linkedin.com/in/momensalman',
-    color: '#0077b5',
-  },
-];
+import { SITE_INFO } from '../data/portfolioData';
 
 export default function Contact() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: '',
+    subject: 'Mobile App Development (Flutter)',
     message: '',
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://formspree.io/f/mlgwoygb', {
+      const response = await fetch(SITE_INFO.formspreeEndpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
       });
 
       if (response.ok) {
         setIsSuccess(true);
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        toast.success('Message sent! I will get back to you within 24 hours.');
+        setFormData({
+          name: '',
+          email: '',
+          subject: 'Mobile App Development (Flutter)',
+          message: '',
+        });
         setTimeout(() => setIsSuccess(false), 5000);
       } else {
-        alert('Oops! There was a problem submitting your form.');
+        toast.error(`Could not send message. Please email ${SITE_INFO.email} directly.`);
       }
-    } catch (error) {
-      alert('Oops! There was a problem submitting your form.');
+    } catch {
+      toast.error(`Network error. Please email ${SITE_INFO.email} directly.`);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="relative py-12 sm:py-28 lg:py-32 bg-[#f5fafd] overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_center,rgba(0,180,216,0.08)_0%,transparent_60%)]" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="contact"
+      className="relative w-full py-16 sm:py-24 bg-surface-container-low border-y border-outline-variant/50 overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12 sm:gap-16">
         {/* Section Header */}
         <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16 sm:mb-20"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6"
         >
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.1 }}
-            className="text-[#00677d] text-sm font-semibold tracking-wider uppercase mb-4 block"
-          >
-            Contact
-          </motion.span>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.2 }}
-            className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#171c1f] mb-4 tracking-tight"
-          >
-            Let's <span className="gradient-text">Work Together</span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.3 }}
-            className="text-[#3d494d] max-w-2xl mx-auto text-base sm:text-lg"
-          >
-            Have a project in mind? I'd love to hear from you
-          </motion.p>
+          <div className="flex flex-col gap-3">
+            <div className="inline-flex items-center gap-2">
+              <span className="w-6 h-0.5 bg-primary rounded-full" />
+              <span className="font-label text-xs text-primary font-bold uppercase tracking-widest">
+                Let’s Build Together
+              </span>
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-on-surface tracking-tight font-bold">
+              Contact &amp; Engineering Inquiry
+            </h2>
+          </div>
+          <p className="font-body text-sm sm:text-base text-on-surface-variant max-w-md leading-relaxed">
+            Available for mobile app development sprints, freelance Flutter projects, and junior-to-mid engineering roles.
+          </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
-          {/* Contact Info Cards */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="lg:col-span-2"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-              {contactInfo.map((item, index) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href}
-                  target={item.href.startsWith('http') ? '_blank' : undefined}
-                  rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{
-                    delay: 0.3 + index * 0.1,
-                    type: 'spring',
-                    stiffness: 300,
-                    damping: 24
-                  }}
-                  whileHover={{ y: -5, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="group p-4 sm:p-5 rounded-2xl bg-white/80 border border-[#bcc9ce]/60 hover:border-[#00677d]/60 hover:bg-white shadow-sm hover:shadow-md transition-colors duration-300 backdrop-blur-md cursor-pointer"
-                >
-                  <div
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center mb-3 transition-transform group-hover:scale-110 group-hover:rotate-3 shadow-sm"
-                    style={{ backgroundColor: `${item.color}15` }}
-                  >
-                    <item.icon className="w-5 h-5" style={{ color: item.color }} />
-                  </div>
-                  <p className="text-xs font-semibold text-[#6d797e] mb-1 uppercase tracking-wider">{item.label}</p>
-                  <p className="text-[#171c1f] text-sm font-bold flex items-center gap-1 group-hover:text-[#00677d] transition-colors break-all">
-                    {item.value}
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#00677d]" />
-                  </p>
-                </motion.a>
-              ))}
+        {/* Split Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-start">
+          {/* Left: Direct Channels */}
+          <div className="lg:col-span-5 flex flex-col gap-3.5 sm:gap-4">
+            {/* Email Card */}
+            <motion.a
+              href={`mailto:${SITE_INFO.email}`}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.99 }}
+              className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs hover:border-primary/50 hover:shadow-terra-lg transition-all flex items-center gap-4 group"
+            >
+              <div className="w-11 h-11 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col min-w-0 flex-1">
+                <span className="font-label text-[11px] uppercase tracking-wider text-on-surface-variant font-bold">
+                  Direct Email
+                </span>
+                <span className="font-body text-sm sm:text-base text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+                  {SITE_INFO.email}
+                </span>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-on-surface-variant opacity-0 group-hover:opacity-100 group-hover:text-primary transition-opacity shrink-0" />
+            </motion.a>
 
-              {/* Share Portfolio Card */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{
-                  delay: 0.3 + contactInfo.length * 0.1,
-                  type: 'spring',
-                  stiffness: 300,
-                  damping: 24,
-                }}
-                className="p-5 rounded-2xl bg-gradient-to-br from-white to-[#eff7fa] border border-[#bcc9ce]/60 shadow-sm backdrop-blur-md flex flex-col justify-between gap-3"
-              >
-                <div>
-                  <p className="text-xs font-semibold text-[#00677d] mb-1 uppercase tracking-wider">Spread the Word</p>
-                  <p className="text-[#171c1f] text-sm font-bold">Know someone hiring mobile developers?</p>
-                  <p className="text-xs text-[#6d797e] mt-1">Share this portfolio with your network or hiring managers.</p>
-                </div>
-                <ShareButton className="w-full justify-center" />
-              </motion.div>
+            {/* WhatsApp Card */}
+            <motion.a
+              href={SITE_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.99 }}
+              className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs hover:border-primary/50 hover:shadow-terra-lg transition-all flex items-center gap-4 group"
+            >
+              <div className="w-11 h-11 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                <WhatsAppIcon size={20} />
+              </div>
+              <div className="flex flex-col min-w-0 flex-1">
+                <span className="font-label text-[11px] uppercase tracking-wider text-on-surface-variant font-bold">
+                  WhatsApp &amp; Direct Line
+                </span>
+                <span className="font-body text-sm sm:text-base text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+                  {SITE_INFO.phoneDisplay}
+                </span>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-on-surface-variant opacity-0 group-hover:opacity-100 group-hover:text-primary transition-opacity shrink-0" />
+            </motion.a>
+
+            {/* Location & Work Model (Static Card - No broken # link) */}
+            <div className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs flex items-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-label text-[11px] uppercase tracking-wider text-on-surface-variant font-bold">
+                  Location &amp; Work Model
+                </span>
+                <span className="font-body text-sm sm:text-base text-on-surface font-semibold">
+                  {SITE_INFO.location}
+                </span>
+                <span className="font-body text-xs text-primary font-medium">
+                  {SITE_INFO.workModel}
+                </span>
+              </div>
             </div>
-          </motion.div>
 
-          {/* Contact Form */}
+            {/* LinkedIn Card */}
+            <motion.a
+              href={SITE_INFO.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.99 }}
+              className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs hover:border-primary/50 hover:shadow-terra-lg transition-all flex items-center gap-4 group"
+            >
+              <div className="w-11 h-11 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                <Linkedin className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col min-w-0 flex-1">
+                <span className="font-label text-[11px] uppercase tracking-wider text-on-surface-variant font-bold">
+                  LinkedIn Profile
+                </span>
+                <span className="font-body text-sm sm:text-base text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+                  {SITE_INFO.linkedinDisplay}
+                </span>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-on-surface-variant opacity-0 group-hover:opacity-100 group-hover:text-primary transition-opacity shrink-0" />
+            </motion.a>
+
+            {/* Share Portfolio Card */}
+            <div className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs flex flex-col gap-3">
+              <div className="flex flex-col gap-1">
+                <span className="font-label text-[11px] font-bold text-primary uppercase tracking-wider">
+                  Spread the Word
+                </span>
+                <p className="font-headline text-sm font-bold text-on-surface">
+                  Know someone hiring mobile developers?
+                </p>
+                <p className="font-body text-xs text-on-surface-variant">
+                  Share this portfolio directly with your team or network.
+                </p>
+              </div>
+              <ShareButton className="w-full" />
+            </div>
+          </div>
+
+          {/* Right: Interactive Inquiry Form */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="lg:col-span-3"
+            initial={{ y: 16 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 p-6 sm:p-8 lg:p-10 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs hover:border-primary/40 hover:shadow-terra-lg transition-all duration-300"
           >
-            <div className="p-5 sm:p-8 rounded-3xl bg-white/80 border border-[#bcc9ce]/60 shadow-sm backdrop-blur-md">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center shadow-md">
-                  <MessageSquare className="w-5 h-5 text-white" />
+            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <div className="flex flex-col gap-1">
+                <h3 className="font-headline text-xl sm:text-2xl font-bold text-on-surface">
+                  Send a Message
+                </h3>
+                <p className="font-body text-sm text-on-surface-variant">
+                  Fill out the form below. I typically respond within 12–24 hours.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="contactFullName"
+                    className="font-label text-xs font-bold uppercase tracking-wider text-on-surface"
+                  >
+                    Full Name <span className="text-error">*</span>
+                  </label>
+                  <input
+                    id="contactFullName"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Your name or company"
+                    className="w-full px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/70 text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body text-sm"
+                  />
                 </div>
-                <div>
-                  <h3 className="text-[#171c1f] font-bold text-lg">Send a Message</h3>
-                  <p className="text-sm text-[#6d797e]">I'll get back to you within 24 hours</p>
+
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="contactEmail"
+                    className="font-label text-xs font-bold uppercase tracking-wider text-on-surface"
+                  >
+                    Email Address <span className="text-error">*</span>
+                  </label>
+                  <input
+                    id="contactEmail"
+                    name="email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="you@company.com"
+                    className="w-full px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/70 text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body text-sm"
+                  />
                 </div>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-[#3d494d] uppercase mb-2">Name</label>
-                    <input
-                      type="text"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Your name"
-                      required
-                      className="w-full px-4 py-3 rounded-xl bg-[#eff4f7] border border-[#bcc9ce]/60 text-[#171c1f] text-sm placeholder:text-[#6d797e] focus:outline-none focus:border-[#00677d] focus:bg-white transition-all shadow-inner"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-[#3d494d] uppercase mb-2">Email</label>
-                    <input
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="your@email.com"
-                      required
-                      className="w-full px-4 py-3 rounded-xl bg-[#eff4f7] border border-[#bcc9ce]/60 text-[#171c1f] text-sm placeholder:text-[#6d797e] focus:outline-none focus:border-[#00677d] focus:bg-white transition-all shadow-inner"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#3d494d] uppercase mb-2">Subject</label>
-                  <input
-                    type="text"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="Project inquiry"
-                    required
-                    className="w-full px-4 py-3 rounded-xl bg-[#eff4f7] border border-[#bcc9ce]/60 text-[#171c1f] text-sm placeholder:text-[#6d797e] focus:outline-none focus:border-[#00677d] focus:bg-white transition-all shadow-inner"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#3d494d] uppercase mb-2">Message</label>
-                  <textarea
-                    rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell me about your project..."
-                    required
-                    className="w-full px-4 py-3 rounded-xl bg-[#eff4f7] border border-[#bcc9ce]/60 text-[#171c1f] text-sm placeholder:text-[#6d797e] focus:outline-none focus:border-[#00677d] focus:bg-white transition-all resize-none shadow-inner"
-                  />
-                </div>
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="contactSubject"
+                  className="font-label text-xs font-bold uppercase tracking-wider text-on-surface"
+                >
+                  Inquiry Topic
+                </label>
+                <select
+                  id="contactSubject"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/70 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body text-sm"
+                >
+                  <option value="Mobile App Development (Flutter)">
+                    Mobile App Development Project (Flutter)
+                  </option>
+                  <option value="Hiring / Full-Time / Contract">
+                    Hiring / Full-Time / Contract Opportunity
+                  </option>
+                  <option value="Technical Consultation">
+                    Architecture Review / Technical Advisory
+                  </option>
+                  <option value="General Inquiry">General Networking / Other</option>
+                </select>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="contactMessage"
+                  className="font-label text-xs font-bold uppercase tracking-wider text-on-surface"
+                >
+                  Project Details or Message <span className="text-error">*</span>
+                </label>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  rows={4}
+                  required
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Describe your timeline, platform goals, or project scope..."
+                  className="w-full px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/70 text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body text-sm resize-y"
+                />
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                 <motion.button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-full min-h-[50px] flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white font-semibold transition-all glow shadow-md ${isSuccess ? 'bg-emerald-600' : 'gradient-bg'
-                    } ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
-                  whileHover={!isSubmitting ? { scale: 1.02, y: -2 } : {}}
-                  whileTap={!isSubmitting ? { scale: 0.97 } : {}}
+                  whileHover={!isSubmitting ? { scale: 1.02, y: -1 } : undefined}
+                  whileTap={!isSubmitting ? { scale: 0.98 } : undefined}
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                  className={`btn-shimmer w-full sm:w-auto min-w-[180px] min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full text-white font-label text-sm font-bold shadow-md transition-colors ${
+                    isSuccess ? 'bg-primary-dark' : 'bg-primary hover:bg-primary-dark'
+                  } ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
                 >
                   <AnimatePresence mode="wait">
                     {isSubmitting ? (
-                      <motion.div
+                      <motion.span
                         key="submitting"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.8 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
                         className="flex items-center gap-2"
                       >
-                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                         <span>Sending...</span>
-                      </motion.div>
+                      </motion.span>
                     ) : isSuccess ? (
-                      <motion.div
+                      <motion.span
                         key="success"
-                        initial={{ opacity: 0, scale: 0.8, y: 5 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.8 }}
-                        transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                        className="flex items-center gap-2"
-                      >
-                        <Send className="w-4 h-4 translate-x-1 -translate-y-1" />
-                        <span>Sent Successfully!</span>
-                      </motion.div>
-                    ) : (
-                      <motion.div
-                        key="idle"
-                        initial={{ opacity: 0, scale: 0.8 }}
+                        initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.8 }}
+                        exit={{ opacity: 0 }}
                         className="flex items-center gap-2"
                       >
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>Sent Successfully!</span>
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="idle"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="flex items-center gap-2"
+                      >
+                        <span>Send Inquiry</span>
                         <Send className="w-4 h-4" />
-                        <span>Send Message</span>
-                      </motion.div>
+                      </motion.span>
                     )}
                   </AnimatePresence>
                 </motion.button>
-              </form>
-            </div>
+
+                {isSuccess && (
+                  <p className="font-label text-xs font-bold text-primary bg-primary-container px-3.5 py-2 rounded-xl text-center">
+                    Thank you! Your message has been delivered.
+                  </p>
+                )}
+              </div>
+            </form>
           </motion.div>
         </div>
       </div>

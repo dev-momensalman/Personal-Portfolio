@@ -1,165 +1,125 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import {
-  Code,
-  Smartphone,
-  Palette,
-  BarChart3,
-  Cpu,
-  Wrench,
-} from 'lucide-react';
+import { Smartphone, Layers, Cloud, Database, Palette, Terminal } from 'lucide-react';
+import { SKILL_CATEGORIES } from '../data/portfolioData';
 
-const skillCategories = [
-  {
-    icon: Code,
-    title: 'Programming',
-    skills: ['C++', 'Dart', 'OOP'],
-    color: '#00677d',
-    description: 'Strong foundation in programming fundamentals',
-  },
-  {
-    icon: Smartphone,
-    title: 'Mobile Dev',
-    skills: ['Flutter', 'Android', 'iOS'],
-    color: '#00b4d8',
-    description: 'Cross-platform mobile development expertise',
-  },
-  {
-    icon: Palette,
-    title: 'UI/UX Design',
-    skills: ['Figma', 'Prototyping', 'User Research'],
-    color: '#00677d',
-    description: 'Creating beautiful user experiences',
-  },
-  {
-    icon: BarChart3,
-    title: 'Data Analytics',
-    skills: ['Power BI', 'SQL', 'Visualization'],
-    color: '#00b4d8',
-    description: 'Data-driven decision making',
-  },
-  {
-    icon: Cpu,
-    title: 'Core Concepts',
-    skills: ['DSA', 'Networks', 'Embedded'],
-    color: '#00677d',
-    description: 'Solid computer science foundation',
-  },
-  {
-    icon: Wrench,
-    title: 'Tools',
-    skills: ['Git', 'VS Code', 'Android Studio'],
-    color: '#00b4d8',
-    description: 'Professional development tools',
-  },
-];
+const skillIcons = {
+  mobile: Smartphone,
+  architecture: Layers,
+  cloud: Cloud,
+  database: Database,
+  design: Palette,
+  tools: Terminal,
+} as const;
 
 export default function Skills() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
-
   return (
-    <section id="skills" className="relative py-12 sm:py-28 lg:py-32 bg-[#f5fafd] overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,180,216,0.06)_0%,transparent_60%)]" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="skills" className="relative w-full py-16 sm:py-24 bg-background overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12 sm:gap-16">
         {/* Section Header */}
         <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16 sm:mb-20"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6"
         >
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.1 }}
-            className="text-[#00677d] text-sm font-semibold tracking-wider uppercase mb-4 block"
-          >
-            My Skills
-          </motion.span>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.2 }}
-            className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#171c1f] mb-4 tracking-tight"
-          >
-            Technologies I <span className="gradient-text">Work With</span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.3 }}
-            className="text-[#3d494d] max-w-2xl mx-auto text-base sm:text-lg"
-          >
-            A comprehensive toolkit for building exceptional mobile applications
-          </motion.p>
+          <div className="flex flex-col gap-3">
+            <div className="inline-flex items-center gap-2">
+              <span className="w-6 h-0.5 bg-primary rounded-full" />
+              <span className="font-label text-xs text-primary font-bold uppercase tracking-widest">
+                Technical Matrix
+              </span>
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-on-surface tracking-tight font-bold">
+              Production-Grade Skillset
+            </h2>
+          </div>
+          <p className="font-body text-sm sm:text-base text-on-surface-variant max-w-md leading-relaxed">
+            A structured overview of technologies used across production Flutter applications and engineering coursework.
+          </p>
         </motion.div>
 
-        {/* Skills Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {skillCategories.map((category, index) => (
-            <motion.div
-              key={category.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                delay: 0.1 + index * 0.08,
-                type: 'spring',
-                stiffness: 260,
-                damping: 22
-              }}
-              whileHover={{ y: -6, scale: 1.02 }}
-              whileTap={{ scale: 0.99 }}
-              className="group relative p-5 sm:p-6 rounded-2xl bg-white/80 border border-[#bcc9ce]/60 hover:border-[#00677d]/60 hover:bg-white shadow-sm hover:shadow-md transition-colors duration-300 backdrop-blur-md cursor-default"
-            >
-              {/* Glow Effect */}
-              <div
-                className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{
-                  background: `radial-gradient(circle at 50% 0%, ${category.color}18 0%, transparent 70%)`,
+        {/* Skills Matrix Grid (6 Categories) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+          {SKILL_CATEGORIES.map((category, index) => {
+            const Icon = skillIcons[category.iconName];
+            const isPrimary = category.tone === 'primary';
+            return (
+              <motion.div
+                key={category.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{
+                  delay: index * 0.06,
+                  type: 'spring',
+                  stiffness: 240,
+                  damping: 22,
                 }}
-              />
+                whileHover={{ y: -5 }}
+                className="p-6 sm:p-7 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs hover:shadow-terra-lg hover:border-primary/45 transition-all duration-300 flex flex-col justify-between gap-5 group"
+              >
+                <div className="flex flex-col gap-5">
+                  {/* Top Row */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 ${
+                          isPrimary
+                            ? 'bg-primary-container text-on-primary-container'
+                            : 'bg-secondary-container text-on-secondary-container'
+                        }`}
+                      >
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="font-headline text-base sm:text-lg font-bold text-on-surface">
+                        {category.title}
+                      </h3>
+                    </div>
 
-              <div className="relative">
-                {/* Icon & Title Row */}
-                <div className="flex items-center gap-3 mb-4">
-                  <motion.div
-                    whileHover={{ rotate: 8, scale: 1.1 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm"
-                    style={{ backgroundColor: `${category.color}15` }}
-                  >
-                    <category.icon className="w-5 h-5" style={{ color: category.color }} />
-                  </motion.div>
-                  <div>
-                    <h3 className="text-[#171c1f] font-bold text-sm sm:text-base">{category.title}</h3>
-                    <p className="text-xs text-[#6d797e]">{category.description}</p>
+                    <span
+                      className={`font-label text-[11px] px-2.5 py-1 rounded-full font-bold shrink-0 ${
+                        isPrimary
+                          ? 'bg-primary-container text-on-primary-container'
+                          : 'bg-surface-container-high text-on-surface'
+                      }`}
+                    >
+                      {category.badge}
+                    </span>
+                  </div>
+
+                  {/* Skill Pills */}
+                  <div className="flex flex-wrap gap-2">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="tech-tag px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60 text-on-surface font-label text-xs font-semibold cursor-default"
+                      >
+                        {skill}
+                      </span>
+                    ))}
                   </div>
                 </div>
 
-                {/* Skills Chips - Pill Shaped with tactile Motion spring */}
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <motion.span
-                      key={skill}
-                      whileHover={{ scale: 1.08, y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                      transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-                      className="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-[#00b4d8]/10 border border-[#00b4d8]/30 text-[#00414f] hover:border-[#00677d] hover:bg-[#00b4d8]/20 transition-colors cursor-pointer select-none"
-                    >
-                      {skill}
-                    </motion.span>
-                  ))}
+                {/* Proficiency Bar (GPU transform scaleX) */}
+                <div className="pt-2 flex flex-col gap-1.5">
+                  <div className="flex justify-between font-label text-xs text-on-surface-variant font-medium">
+                    <span>Proficiency Level</span>
+                    <span className="font-bold text-primary">{category.proficiencyLabel}</span>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                    <motion.div
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: category.proficiencyPercent / 100 }}
+                      viewport={{ once: true, amount: 'some' }}
+                      transition={{ duration: 0.8, delay: 0.1 + index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                      className="h-full w-full origin-left bg-primary rounded-full"
+                    />
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

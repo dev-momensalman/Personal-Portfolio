@@ -1,0 +1,444 @@
+export interface NavLinkItem {
+  name: string;
+  href: string;
+  id: string;
+}
+
+export interface MobileTabItem {
+  label: string;
+  href: string;
+  id: string;
+  matchIds: string[];
+}
+
+export interface HeroMetric {
+  value: string;
+  label: string;
+  accent: 'primary' | 'secondary' | 'tertiary' | 'terra';
+  href?: string;
+}
+
+export interface PillarItem {
+  title: string;
+  description: string;
+  iconName: 'architecture' | 'sync' | 'ux' | 'analytics';
+  tone: 'primary' | 'tertiary';
+}
+
+export interface SkillCategory {
+  title: string;
+  badge: string;
+  proficiencyLabel: string;
+  proficiencyPercent: number;
+  iconName: 'mobile' | 'architecture' | 'cloud' | 'database' | 'design' | 'tools';
+  tone: 'primary' | 'secondary';
+  skills: string[];
+}
+
+export interface ExperienceItem {
+  id: string;
+  title: string;
+  company: string;
+  location: string;
+  type: string;
+  period: string;
+  current: boolean;
+  tone: 'primary' | 'secondary' | 'tertiary';
+  summary: string;
+  highlights: string[];
+  tags: string[];
+}
+
+export interface CertificationItem {
+  id: string;
+  name: string;
+  issuer: string;
+  organizationType: string;
+  year: string;
+  credentialType: string;
+  iconName: 'mobile' | 'analytics' | 'scada';
+  tone: 'primary' | 'secondary' | 'tertiary';
+  description: string;
+  skills: string[];
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  arabicTitle?: string;
+  subtitle: string;
+  statusTag: string;
+  badgeText: string;
+  description: string;
+  tech: string[];
+  features: string[];
+  tone: 'primary' | 'secondary';
+  image?: string;
+  imageAlt: string;
+  visualType: 'khaleek' | 'iot' | 'weather';
+  github?: string;
+  demo?: string;
+  demoLabel?: string;
+  footerMeta: string;
+}
+
+export const SITE_INFO = {
+  name: 'Momen Salman',
+  shortLogo: 'M',
+  role: 'Flutter & Mobile Architect',
+  heroSubtitle: 'Mobile App Developer & Computer Engineering Student',
+  tagline:
+    'Crafting performant, production-ready cross-platform mobile apps with Flutter, Dart & Clean Architecture. Bridging clean UI craft with offline-first persistence and smooth native physics.',
+  availability: 'Available for opportunities • Egypt & Worldwide Remote',
+  email: 'momensalman.dev@gmail.com',
+  phoneDisplay: '+20 11 01029309',
+  whatsappUrl: 'https://wa.me/201101029309',
+  phoneUrl: 'tel:+201101029309',
+  githubUrl: 'https://github.com/dev-momensalman',
+  linkedinUrl: 'https://linkedin.com/in/momensalman',
+  linkedinDisplay: 'linkedin.com/in/momensalman',
+  location: 'Red Sea, Egypt',
+  workModel: 'Open for Remote Worldwide & Hybrid in Egypt',
+  cvUrl: 'https://drive.google.com/file/d/1iSkgUMDmavoraUyZL9Ne2aEZzdyefxoP/view?usp=drive_link',
+  formspreeEndpoint: 'https://formspree.io/f/mlgwoygb',
+  portfolioUrl: 'https://www.momen.info/',
+  copyrightYear: '2026',
+};
+
+export const NAV_LINKS: NavLinkItem[] = [
+  { name: 'Home', href: '#home', id: 'home' },
+  { name: 'About', href: '#about', id: 'about' },
+  { name: 'Skills', href: '#skills', id: 'skills' },
+  { name: 'Experience', href: '#experience', id: 'experience' },
+  { name: 'Certifications', href: '#certifications', id: 'certifications' },
+  { name: 'Education', href: '#education', id: 'education' },
+  { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Contact', href: '#contact', id: 'contact' },
+];
+
+export const MOBILE_BOTTOM_TABS: MobileTabItem[] = [
+  { label: 'Home', href: '#home', id: 'home', matchIds: ['home', 'about'] },
+  { label: 'Apps', href: '#projects', id: 'projects', matchIds: ['projects'] },
+  { label: 'Stack', href: '#skills', id: 'skills', matchIds: ['skills'] },
+  { label: 'Journey', href: '#experience', id: 'experience', matchIds: ['experience', 'certifications', 'education'] },
+  { label: 'Contact', href: '#contact', id: 'contact', matchIds: ['contact'] },
+];
+
+export const HERO_METRICS: HeroMetric[] = [
+  { value: '2+', label: 'Years Experience', accent: 'primary' },
+  { value: '5+', label: 'Projects Built', accent: 'secondary', href: '#projects' },
+  { value: '3+', label: 'Certifications', accent: 'primary', href: '#certifications' },
+  { value: '100+', label: 'Quran Reciters', accent: 'terra', href: '#projects' },
+];
+
+export const GEO_HUBS = [
+  {
+    title: 'BHI — El Behira',
+    subtitle: 'B.Sc. in Computer Engineering (2023 – 2027)',
+    tone: 'primary' as const,
+    iconName: 'school' as const,
+  },
+  {
+    title: 'Alexandria Tech Corridor',
+    subtitle: 'Cross-Platform Mobile Dev Training & Architecture',
+    tone: 'secondary' as const,
+    iconName: 'laptop' as const,
+  },
+  {
+    title: 'Red Sea Roots',
+    subtitle: 'Open for Remote Worldwide & Hybrid in Egypt',
+    tone: 'tertiary' as const,
+    iconName: 'pin' as const,
+  },
+];
+
+export const PILLARS: PillarItem[] = [
+  {
+    title: 'Mobile Architecture',
+    description:
+      'Clean Architecture separating Presentation, Domain, and Data layers. Practical mastery of BLoC and Provider for testable state flows.',
+    iconName: 'architecture',
+    tone: 'primary',
+  },
+  {
+    title: 'Offline-First & Sync',
+    description:
+      'Instant local persistence with Hive NoSQL and structured storage, paired with Firebase, Supabase, and resilient RESTful APIs.',
+    iconName: 'sync',
+    tone: 'tertiary',
+  },
+  {
+    title: 'Intuitive UI/UX',
+    description:
+      'Figma-to-Flutter precision, responsive layouts across Android & iOS, tactile micro-interactions, and accessible typography.',
+    iconName: 'ux',
+    tone: 'primary',
+  },
+  {
+    title: 'Data Analytics',
+    description:
+      'Microsoft & MCIT certified Power BI capabilities — turning datasets and telemetry into structured SQL models and clear dashboards.',
+    iconName: 'analytics',
+    tone: 'tertiary',
+  },
+];
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    title: 'Mobile Core',
+    badge: 'Primary',
+    proficiencyLabel: 'Advanced / Production',
+    proficiencyPercent: 92,
+    iconName: 'mobile',
+    tone: 'primary',
+    skills: ['Flutter 3.x', 'Dart (OOP)', 'Android', 'iOS', 'Cross-Platform UI'],
+  },
+  {
+    title: 'Architecture & State',
+    badge: 'Specialist',
+    proficiencyLabel: 'Clean Modular Code',
+    proficiencyPercent: 88,
+    iconName: 'architecture',
+    tone: 'primary',
+    skills: ['BLoC / Cubit', 'Clean Architecture', 'Provider', 'Repository Pattern', 'DSA & OOP'],
+  },
+  {
+    title: 'Backend & Cloud',
+    badge: 'Integrator',
+    proficiencyLabel: 'Real-World Apps',
+    proficiencyPercent: 85,
+    iconName: 'cloud',
+    tone: 'primary',
+    skills: ['Firebase', 'Supabase', 'REST APIs', 'JSON & HTTP', 'Push Notifications'],
+  },
+  {
+    title: 'Local Persistence',
+    badge: 'Offline-First',
+    proficiencyLabel: 'Fast Local Cache',
+    proficiencyPercent: 88,
+    iconName: 'database',
+    tone: 'secondary',
+    skills: ['Hive NoSQL', 'Local Caching', 'SharedPreferences', 'Audio Buffering'],
+  },
+  {
+    title: 'UI & Design',
+    badge: 'Pixel-Perfect',
+    proficiencyLabel: 'High Fidelity',
+    proficiencyPercent: 86,
+    iconName: 'design',
+    tone: 'primary',
+    skills: ['Figma', 'Prototyping', 'User Research', 'Responsive Layouts', 'Micro-Animations'],
+  },
+  {
+    title: 'Tools & Analytics',
+    badge: 'Workflow',
+    proficiencyLabel: 'Engineering Toolkit',
+    proficiencyPercent: 84,
+    iconName: 'tools',
+    tone: 'secondary',
+    skills: ['Git & GitHub', 'Power BI', 'SQL & Visualization', 'VS Code / Android Studio', 'C++ & Embedded'],
+  },
+];
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    id: 'hybrid-training',
+    title: 'Cross-Platform Mobile Developer',
+    company: 'Hybrid Training Program',
+    location: 'Alexandria, Egypt',
+    type: 'Trainee',
+    period: 'Dec 2025 – Present',
+    current: true,
+    tone: 'primary',
+    summary:
+      'Developing production-ready Android & iOS applications with Flutter & Dart while collaborating on modern UI/UX prototypes and career readiness.',
+    highlights: [
+      'Developed cross-platform apps using Flutter & Dart',
+      'Built Android & iOS applications with modern UI/UX',
+      'Collaborated on app ideas and interactive prototypes',
+      'Enhanced soft skills through structured career sessions',
+    ],
+    tags: ['Flutter', 'Dart', 'Android & iOS', 'UI/UX Prototyping'],
+  },
+  {
+    id: 'mcit-powerbi',
+    title: 'Data Analyst (Power BI)',
+    company: 'MCIT – "Tawar We Ghayar"',
+    location: 'Remote, Egypt',
+    type: 'Trainee',
+    period: 'Oct 2025',
+    current: false,
+    tone: 'secondary',
+    summary:
+      'Completed intensive data analytics training delivered by Microsoft Egypt & MCIT, transforming raw datasets into executive Power BI dashboards.',
+    highlights: [
+      'Completed training by Microsoft Egypt & MCIT',
+      'Analyzed datasets using Power BI for actionable insights',
+      'Created interactive visualizations for decision making',
+    ],
+    tags: ['Power BI', 'Data Modeling', 'Data Visualization', 'Business Intelligence'],
+  },
+  {
+    id: 'eetc-scada',
+    title: 'Operations & Control Sector',
+    company: 'Egyptian Electricity Transmission Co. (EETC)',
+    location: 'Ismailia, Egypt',
+    type: 'Trainee',
+    period: 'Jul – Aug 2025',
+    current: false,
+    tone: 'tertiary',
+    summary:
+      'Field engineering training focused on national grid SCADA systems, industrial communication workflows, and high-reliability telemetry.',
+    highlights: [
+      'Learned SCADA systems architecture and fundamentals',
+      'Observed industrial communication workflows',
+      'Studied national electricity transmission systems',
+    ],
+    tags: ['SCADA Systems', 'Industrial Telemetry', 'Control Networks'],
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'hybrid-flutter',
+    name: 'Cross-Platform Mobile Development',
+    issuer: 'Hybrid Training',
+    organizationType: 'Professional Tech Academy • Alexandria',
+    year: '2025',
+    credentialType: 'Professional Certification',
+    iconName: 'mobile',
+    tone: 'primary',
+    description:
+      'Comprehensive specialization in production-grade mobile architectures, reactive state management, asynchronous programming, and clean modular code for Android & iOS.',
+    skills: ['Flutter', 'Dart', 'BLoC Pattern', 'Clean Architecture', 'REST APIs', 'Cross-Platform'],
+  },
+  {
+    id: 'microsoft-mcit-data',
+    name: 'Web Data Analysis',
+    issuer: 'Microsoft Egypt & MCIT',
+    organizationType: 'Microsoft & Ministry of Communications',
+    year: '2025',
+    credentialType: 'Government & Enterprise Accreditation',
+    iconName: 'analytics',
+    tone: 'secondary',
+    description:
+      'National digital empowerment initiative certified by Microsoft Egypt and MCIT ("Tawar We Ghayar"). Focused on enterprise data analytics, modeling, reporting dashboards, and business intelligence.',
+    skills: ['Power BI', 'Data Modeling', 'Data Visualization', 'Business Intelligence', 'Analytics'],
+  },
+  {
+    id: 'eetc-scada',
+    name: 'SCADA Systems & Control Engineering',
+    issuer: 'EETC (Egyptian Electricity Transmission Co.)',
+    organizationType: 'National Power Transmission Authority',
+    year: '2025',
+    credentialType: 'Engineering Certification',
+    iconName: 'scada',
+    tone: 'tertiary',
+    description:
+      'Specialized industrial engineering training in Supervisory Control and Data Acquisition (SCADA), real-time telemetry monitoring, industrial automation, and reliable network protocols.',
+    skills: ['SCADA Systems', 'Industrial Automation', 'Telemetry', 'Control Systems', 'Hardware Protocols'],
+  },
+];
+
+export const EDUCATION = {
+  degree: 'Bachelor of Computer Engineering',
+  institution: 'High Institute of Engineering and Technology (BHI)',
+  location: 'El Behira, Egypt',
+  period: '2023 – 2027 (Expected)',
+  status: 'Active Undergraduate • Computer Engineering',
+  description:
+    'Pursuing a 5-year engineering curriculum focused on modern software engineering, cross-platform mobile architectures, embedded microcontrollers, and computer network infrastructures.',
+  coreAreas: [
+    'Object-Oriented Programming (OOP) & Clean Code',
+    'Data Structures & Algorithms',
+    'Cross-Platform Mobile App Development',
+    'Embedded Systems & Hardware Interfacing',
+    'Database Management & SQL Systems',
+    'Computer Networks & Distributed Systems',
+  ],
+  focusAreas: [
+    {
+      title: 'Algorithmic Efficiency',
+      detail: 'Applying data structures and complexity thinking to keep Flutter widget trees lean and responsive at 60fps.',
+    },
+    {
+      title: 'Hardware Connectivity',
+      detail: 'Bridging C++ and embedded systems knowledge with Bluetooth Classic and IoT mobile controllers.',
+    },
+  ],
+  achievements: [
+    'Active member and contributor in student technology communities',
+    'Participant in competitive programming & hackathon challenges',
+    'Consistent strong academic standing in engineering coursework',
+  ],
+};
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'khaleek-momen',
+    title: 'Khaleek Momen',
+    arabicTitle: 'خليك مؤمن',
+    subtitle: 'Islamic Audio Hub',
+    statusTag: 'Published on Google Play',
+    badgeText: '100+ Reciters',
+    description:
+      'A comprehensive Islamic audio platform built with Flutter featuring Quran recitation, prayer times, Adhan scheduling, live radio, daily Azkar, and a Qibla compass with full Arabic/English localization.',
+    tech: ['Flutter', 'Dart', 'Provider', 'Hive NoSQL'],
+    features: [
+      'Quran recitation with 100+ reciters',
+      'Prayer times & Adhan scheduler',
+      'Daily Azkar with interactive counters',
+      'Qibla compass & live Islamic radio',
+    ],
+    tone: 'primary',
+    image: `${import.meta.env.BASE_URL}khaleek-momen.webp`,
+    imageAlt: 'Khaleek Momen Islamic Audio Hub mobile application cover by Momen Salman',
+    visualType: 'khaleek',
+    demo: 'https://play.google.com/store/apps/details?id=com.islamicaudiohub.islamic_audio_hub&pli=1',
+    demoLabel: 'Google Play Store',
+    footerMeta: 'Live on Android',
+  },
+  {
+    id: 'iot-controller',
+    title: 'IoT Smart Controller',
+    subtitle: 'Bluetooth Device Control',
+    statusTag: 'Hardware • IoT Mobile App',
+    badgeText: 'Bluetooth Classic',
+    description:
+      'A Flutter Bluetooth controller for embedded systems and smart devices, featuring directional movement commands, real-time speed controls, mode switching, and a clean control-focused interface.',
+    tech: ['Flutter', 'Dart', 'Bluetooth', 'Provider'],
+    features: [
+      'Bluetooth Classic connection',
+      'Directional movement controls',
+      'Speed increase/decrease commands',
+      'Manual and auto mode switching',
+    ],
+    tone: 'secondary',
+    image: `${import.meta.env.BASE_URL}iot-controller.webp`,
+    imageAlt: 'IoT Smart Controller Flutter Bluetooth mobile app icon by Momen Salman',
+    visualType: 'iot',
+    github: 'https://github.com/dev-momensalman/IOT_Controller',
+    footerMeta: 'Hardware Synced',
+  },
+  {
+    id: 'weather-app',
+    title: 'Weather App',
+    subtitle: 'Real-Time Weather',
+    statusTag: 'REST API • BLoC',
+    badgeText: 'BLoC Pattern',
+    description:
+      'A sleek weather application providing real-time atmospheric conditions and forecasts using the BLoC pattern for clean state management, REST API integration, and resilient error handling.',
+    tech: ['Flutter', 'Dart', 'BLoC', 'REST API'],
+    features: [
+      'Real-time weather data fetching',
+      'Location-based forecasts',
+      'BLoC state management & Clean Architecture',
+      'Graceful offline & API error handling',
+    ],
+    tone: 'primary',
+    imageAlt: 'Weather App Flutter BLoC application preview by Momen Salman',
+    visualType: 'weather',
+    github: 'https://github.com/dev-momensalman/Weather_App',
+    footerMeta: 'Clean Architecture',
+  },
+];

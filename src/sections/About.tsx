@@ -1,174 +1,233 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Code2, Smartphone, Palette, Database, Sparkles } from 'lucide-react';
+import {
+  GitBranch,
+  RefreshCw,
+  Fingerprint,
+  BarChart3,
+  GraduationCap,
+  Laptop,
+  MapPin,
+  Quote,
+  Code2,
+} from 'lucide-react';
+import { GEO_HUBS, PILLARS } from '../data/portfolioData';
 
-const highlights = [
-  {
-    icon: Smartphone,
-    title: 'Mobile Development',
-    description: 'Cross-platform apps for Android & iOS using Flutter',
-  },
-  {
-    icon: Code2,
-    title: 'Clean Architecture',
-    description: 'Well-structured, maintainable, and scalable code',
-  },
-  {
-    icon: Palette,
-    title: 'Modern UI/UX',
-    description: 'Beautiful, intuitive, and user-friendly interfaces',
-  },
-  {
-    icon: Database,
-    title: 'Data Analytics',
-    description: 'Power BI & data visualization expertise',
-  },
-];
+const pillarIcons = {
+  architecture: GitBranch,
+  sync: RefreshCw,
+  ux: Fingerprint,
+  analytics: BarChart3,
+} as const;
+
+const hubIcons = {
+  school: GraduationCap,
+  laptop: Laptop,
+  pin: MapPin,
+} as const;
+
+const hubColors = {
+  primary: 'bg-primary-container text-on-primary-container',
+  secondary: 'bg-secondary-container text-on-secondary-container',
+  tertiary: 'bg-tertiary-container text-on-tertiary-container',
+} as const;
 
 export default function About() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
-
   return (
-    <section id="about" className="relative py-12 sm:py-28 lg:py-32 bg-[#f5fafd] overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(0,180,216,0.08)_0%,transparent_50%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(0,103,125,0.08)_0%,transparent_50%)]" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="about"
+      className="relative w-full py-16 sm:py-24 bg-surface-container-low border-y border-outline-variant/50 overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12 sm:gap-16">
         {/* Section Header */}
         <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center mb-16 sm:mb-20"
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6"
         >
-          <motion.span
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, type: 'spring', stiffness: 100 }}
-            className="inline-flex items-center gap-2 text-[#00677d] text-sm font-semibold tracking-wider uppercase mb-4"
-          >
-            <Sparkles className="w-4 h-4" />
-            About Me
-          </motion.span>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#171c1f] mb-4 tracking-tight"
-          >
-            Crafting Digital{' '}
-            <span className="gradient-text">Experiences</span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
-            className="text-[#3d494d] max-w-2xl mx-auto text-base sm:text-lg"
-          >
-            A passionate developer dedicated to building innovative mobile solutions
-          </motion.p>
+          <div className="flex flex-col gap-3">
+            <div className="inline-flex items-center gap-2">
+              <span className="w-6 h-0.5 bg-primary rounded-full" />
+              <span className="font-label text-xs text-primary font-bold uppercase tracking-widest">
+                Engineering Background
+              </span>
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-on-surface tracking-tight font-bold">
+              Bridging Architectural Rigor with Mobile Fluidity
+            </h2>
+          </div>
+          <p className="font-body text-sm sm:text-base text-on-surface-variant max-w-md leading-relaxed">
+            Grounded in Computer Engineering fundamentals and shaped through cross-platform mobile delivery.
+          </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-          {/* Left Column - Content */}
+        {/* Bento Grid: Journey & Geo-Nexus */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+          {/* Biography & Workspace Card */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ y: -4 }}
+            className="lg:col-span-7 p-6 sm:p-8 lg:p-10 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs hover:shadow-terra-lg hover:border-primary/40 transition-all duration-300 flex flex-col justify-between gap-6"
           >
-            {/* Description */}
-            <div className="space-y-4 text-[#3d494d] leading-relaxed mb-8">
-              <p className="text-base sm:text-lg">
-                I'm a <span className="text-[#171c1f] font-semibold">Mobile App Developer</span> and{' '}
-                <span className="text-[#171c1f] font-semibold">Computer Engineering student</span> with a passion
-                for creating innovative mobile solutions that make a real impact.
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center">
+                    <Code2 className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-headline text-lg sm:text-xl font-bold text-on-surface">
+                    The Developer’s Journey
+                  </h3>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[11px] font-bold">
+                  2023 – Present
+                </span>
+              </div>
+
+              {/* Workspace Portrait (User Uploaded Photo) */}
+              <div className="relative h-52 sm:h-64 rounded-xl overflow-hidden border border-outline-variant/60 bg-surface-container group">
+                <img
+                  src={`${import.meta.env.BASE_URL}workspace-portrait.webp`}
+                  alt="Momen Salman working on Flutter mobile engineering projects beside his laptop"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#232826]/70 via-[#232826]/10 to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-white">
+                  <span className="font-label text-xs font-semibold tracking-wide bg-[#232826]/65 backdrop-blur-md px-3 py-1 rounded-full border border-white/15">
+                    Real-world Flutter &amp; Dart Engineering Workspace
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-3.5 font-body text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                <p>
+                  I’m a <span className="font-semibold text-on-surface">Mobile App Developer</span> and{' '}
+                  <span className="font-semibold text-on-surface">Computer Engineering student</span> at the High
+                  Institute of Engineering and Technology (BHI), dedicated to building cross-platform Android and iOS
+                  applications with <span className="font-semibold text-primary">Flutter &amp; Dart</span>.
+                </p>
+                <p>
+                  From my roots in the Red Sea to academic study in El Behira and mobile training in Alexandria, I
+                  combine algorithmic engineering discipline with clean UI/UX craft and{' '}
+                  <span className="font-semibold text-on-surface">Power BI data analytics</span> to ship products
+                  that feel effortless and dependable.
+                </p>
+              </div>
+            </div>
+
+            {/* Quote Box */}
+            <div className="p-4 sm:p-5 rounded-xl bg-surface-container-low border-l-4 border-primary flex items-start gap-3.5">
+              <Quote className="w-6 h-6 text-primary shrink-0 mt-0.5" />
+              <p className="font-body text-xs sm:text-sm text-on-surface font-medium italic leading-relaxed">
+                "Clean architecture is not an academic chore; it is the foundation that lets mobile apps evolve cleanly,
+                perform smoothly at 60fps, and scale without regressions."
               </p>
-              <p>
-                With expertise in <span className="text-[#00677d] font-semibold">Flutter and Dart</span>,
-                I specialize in developing cross-platform mobile applications that deliver seamless
-                experiences on both Android and iOS platforms.
-              </p>
-              <p>
-                Beyond mobile development, I'm skilled in <span className="text-[#171c1f] font-semibold">data analysis
-                  and visualization</span> using Power BI, enabling me to make data-driven decisions
-                and create applications that truly meet user needs.
+            </div>
+          </motion.div>
+
+          {/* Geographic & Academic Nexus Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ y: -4 }}
+            className="lg:col-span-5 p-6 sm:p-8 lg:p-10 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs hover:shadow-terra-lg hover:border-primary/40 transition-all duration-300 flex flex-col justify-between gap-6"
+          >
+            <div className="flex flex-col gap-3">
+              <h3 className="font-headline text-lg sm:text-xl font-bold text-on-surface">
+                Geographic &amp; Academic Nexus
+              </h3>
+              <p className="font-body text-sm text-on-surface-variant leading-relaxed">
+                Tracing engineering milestones across Egypt’s academic, industrial, and mobile tech hubs:
               </p>
             </div>
 
-            {/* Stats */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.5, type: 'spring', stiffness: 300, damping: 25 }}
-              className="grid grid-cols-3 gap-4 sm:gap-6 p-4 sm:p-6 rounded-2xl bg-white/80 border border-[#bcc9ce]/60 shadow-sm backdrop-blur-md"
-            >
-              <motion.div
-                whileHover={{ scale: 1.06, y: -2 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                className="text-center cursor-default"
-              >
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold gradient-text">2+</div>
-                <div className="text-xs sm:text-sm text-[#6d797e] font-medium mt-1">Years Exp.</div>
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.06, y: -2 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                className="text-center border-x border-[#bcc9ce]/60 cursor-default"
-              >
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold gradient-text">5+</div>
-                <div className="text-xs sm:text-sm text-[#6d797e] font-medium mt-1">Projects</div>
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.06, y: -2 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                className="text-center cursor-default"
-              >
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold gradient-text">3+</div>
-                <div className="text-xs sm:text-sm text-[#6d797e] font-medium mt-1">Certs</div>
-              </motion.div>
-            </motion.div>
-          </motion.div>
+            <div className="flex flex-col gap-3.5">
+              {GEO_HUBS.map((hub) => {
+                const Icon = hubIcons[hub.iconName];
+                return (
+                  <motion.div
+                    key={hub.title}
+                    whileHover={{ x: 4 }}
+                    transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/50 hover:border-primary/40 hover:bg-surface-container-lowest transition-colors"
+                  >
+                    <div
+                      className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${hubColors[hub.tone]}`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="flex flex-col min-w-0">
+                      <span className="font-label text-sm font-bold text-on-surface truncate">
+                        {hub.title}
+                      </span>
+                      <span className="font-body text-xs text-on-surface-variant leading-snug">
+                        {hub.subtitle}
+                      </span>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
 
-          {/* Right Column - Highlights Grid */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, ease: 'easeOut', delay: 0.2 }}
-            className="grid sm:grid-cols-2 gap-4"
-          >
-            {highlights.map((item, index) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{
-                  delay: 0.3 + index * 0.08,
-                  type: 'spring',
-                  stiffness: 260,
-                  damping: 22
-                }}
-                whileHover={{ y: -6, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="group p-5 sm:p-6 rounded-2xl bg-white/80 border border-[#bcc9ce]/60 hover:border-[#00b4d8]/60 hover:bg-white shadow-sm hover:shadow-md transition-colors duration-300 backdrop-blur-md cursor-default"
-              >
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl gradient-bg flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shadow-md">
-                  <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                </div>
-                <h3 className="text-[#171c1f] font-bold mb-2 text-sm sm:text-base">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-[#3d494d] leading-relaxed">{item.description}</p>
-              </motion.div>
-            ))}
+            <div className="pt-3 flex flex-wrap items-center justify-between gap-2 text-on-surface-variant font-label text-xs border-t border-outline-variant/50">
+              <span>Status: Engineering Student &amp; Active Dev</span>
+              <span className="text-primary font-bold">B.Sc. 2023 – 2027</span>
+            </div>
           </motion.div>
+        </div>
+
+        {/* 4 Pillars of Craft */}
+        <div className="flex flex-col gap-6 sm:gap-8">
+          <h3 className="font-headline text-xl sm:text-2xl font-bold text-on-surface">
+            The 4 Pillars of My Mobile Craft
+          </h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {PILLARS.map((pillar, index) => {
+              const Icon = pillarIcons[pillar.iconName];
+              const isPrimary = pillar.tone === 'primary';
+              return (
+                <motion.div
+                  key={pillar.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{
+                    delay: index * 0.06,
+                    type: 'spring',
+                    stiffness: 260,
+                    damping: 22,
+                  }}
+                  whileHover={{ y: -5, scale: 1.01 }}
+                  className="p-5 sm:p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant/60 shadow-xs hover:shadow-terra-lg hover:border-primary/45 transition-all duration-300 flex flex-col gap-3.5 group"
+                >
+                  <div
+                    className={`w-11 h-11 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 ${
+                      isPrimary
+                        ? 'bg-primary-container text-on-primary-container'
+                        : 'bg-tertiary-container text-on-tertiary-container'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h4 className="font-headline text-base sm:text-lg font-bold text-on-surface group-hover:text-primary transition-colors">
+                    {pillar.title}
+                  </h4>
+                  <p className="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
