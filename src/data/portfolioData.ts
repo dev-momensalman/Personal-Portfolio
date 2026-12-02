@@ -90,7 +90,7 @@ export const SITE_INFO = {
   tagline:
     'Crafting performant, production-ready cross-platform mobile apps with Flutter, Dart & Clean Architecture. Bridging clean UI craft with offline-first persistence and smooth native physics.',
   availability: 'Available for opportunities • Egypt & Worldwide Remote',
-  email: 'momensalman.dev@gmail.com',
+  email: 'hello@momen.info',
   phoneDisplay: '+20 11 01029309',
   whatsappUrl: 'https://wa.me/201101029309',
   phoneUrl: 'tel:+201101029309',

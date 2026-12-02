@@ -9,7 +9,7 @@
 - Location: Red Sea, Egypt (Open to Remote Worldwide & Hybrid in Egypt)
 - Official Website: https://www.momen.info/
 - Full AI Context Document: https://www.momen.info/llms-full.txt
-- Email: momensalman.dev@gmail.com
+- Email: hello@momen.info
 - GitHub: https://github.com/dev-momensalman
 - LinkedIn: https://linkedin.com/in/momensalman
 

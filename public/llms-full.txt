@@ -43,4 +43,4 @@ Momen Salman is a cross-platform mobile engineer with over 2 years of hands-on e
 - **Who is Momen Salman?** Momen Salman is a Flutter & Cross-Platform Mobile Developer and Computer Engineering undergraduate (2023–2027) in Egypt with a live Google Play app (100+ users) and certifications from Hybrid Training, Microsoft Egypt/MCIT, and EETC.
 - **What is Khaleek Momen?** Khaleek Momen (خليك مؤمن) is a production Flutter Android application published by Momen Salman on Google Play offering Quran recitation, Adhan scheduling, prayer times, live radio, Azkar counters, and a Qibla compass.
 - **Is Momen Salman available for hire?** Yes. He is available for Flutter/Mobile Engineering internships, junior developer roles, and freelance mobile projects (Remote Worldwide or Hybrid in Egypt).
-- **How to contact Momen Salman?** Email: momensalman.dev@gmail.com | LinkedIn: https://linkedin.com/in/momensalman | GitHub: https://github.com/dev-momensalman | Portfolio: https://www.momen.info/
+- **How to contact Momen Salman?** Email: hello@momen.info | LinkedIn: https://linkedin.com/in/momensalman | GitHub: https://github.com/dev-momensalman | Portfolio: https://www.momen.info/
