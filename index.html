@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#4a7c59" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; frame-src https://challenges.cloudflare.com; connect-src 'self' https://formspree.io https://cloudflareinsights.com https://challenges.cloudflare.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none';" />
   <meta name="google-site-verification" content="s35p8XsuRFvs1Kt1-WCO3EKYqevS9ofi_cY15A8M2Ow" />
   <meta name="msvalidate.01" content="4C64A498B25381D32B1290C5A763EB77" />
 
@@ -233,6 +233,8 @@
     </div>
   </div>
   <script type="module" src="/src/main.tsx"></script>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "244686023b7b4b09ace4a7d1c3c6ece5"}'></script>
 </body>
 
 </html>

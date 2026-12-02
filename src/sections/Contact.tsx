@@ -1,22 +1,134 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, MapPin, Linkedin, Send, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Send, CheckCircle2, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import ShareButton from '../components/ShareButton';
 import { SITE_INFO } from '../data/portfolioData';
+
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGcuU4Dm6D6S5mN3';
+
+interface TurnstileApi {
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string;
+      theme?: 'light' | 'dark' | 'auto';
+      callback: (token: string) => void;
+      'expired-callback'?: () => void;
+      'error-callback'?: () => void;
+    }
+  ) => string;
+  reset: (widgetId?: string) => void;
+  remove: (widgetId: string) => void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [lastSubmittedAt, setLastSubmittedAt] = useState(0);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileUnavailable, setTurnstileUnavailable] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
+  const [shouldLoadTurnstile, setShouldLoadTurnstile] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: 'Mobile App Development (Flutter)',
     message: '',
   });
+
+  const isTurnstileDomain =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'www.momen.info' || window.location.hostname === 'momen.info');
+
+  useEffect(() => {
+    if (!isTurnstileDomain) return;
+    const node = sectionRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadTurnstile(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isTurnstileDomain]);
+
+  useEffect(() => {
+    if (!isTurnstileDomain || !shouldLoadTurnstile) return;
+    const container = turnstileContainerRef.current;
+    if (!container) return;
+
+    let cancelled = false;
+
+    const renderWidget = () => {
+      if (cancelled || !window.turnstile || !container || turnstileWidgetIdRef.current) return;
+      turnstileWidgetIdRef.current = window.turnstile.render(container, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'light',
+        callback: (token: string) => {
+          setTurnstileToken(token);
+          setTurnstileUnavailable(false);
+        },
+        'expired-callback': () => setTurnstileToken(''),
+        'error-callback': () => {
+          setTurnstileToken('');
+          setTurnstileUnavailable(true);
+        },
+      });
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      const scriptId = 'cf-turnstile-api';
+      let script = document.getElementById(scriptId) as HTMLScriptElement | null;
+      if (!script) {
+        script = document.createElement('script');
+        script.id = scriptId;
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      script.addEventListener('load', renderWidget);
+      const onScriptError = () => setTurnstileUnavailable(true);
+      script.addEventListener('error', onScriptError);
+
+      return () => {
+        cancelled = true;
+        script?.removeEventListener('load', renderWidget);
+        script?.removeEventListener('error', onScriptError);
+        if (turnstileWidgetIdRef.current && window.turnstile) {
+          window.turnstile.remove(turnstileWidgetIdRef.current);
+          turnstileWidgetIdRef.current = null;
+        }
+      };
+    }
+
+    return () => {
+      cancelled = true;
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, [isTurnstileDomain, shouldLoadTurnstile]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -51,6 +163,12 @@ export default function Contact() {
       return;
     }
 
+    if (isTurnstileDomain && !turnstileUnavailable && !turnstileToken) {
+      setShouldLoadTurnstile(true);
+      toast.error('Please complete the Cloudflare security verification below.');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -66,6 +184,7 @@ export default function Contact() {
           subject: formData.subject,
           message: trimmedMessage,
           _gotcha: honeypot,
+          ...(turnstileToken ? { 'cf-turnstile-response': turnstileToken } : {}),
         }),
       });
 
@@ -87,11 +206,16 @@ export default function Contact() {
       toast.error(`Network error. Please email ${SITE_INFO.email} directly.`);
     } finally {
       setIsSubmitting(false);
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+        setTurnstileToken('');
+      }
     }
   };
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
       className="relative w-full py-16 sm:py-24 bg-surface-container-low border-y border-outline-variant/50 overflow-hidden"
     >
@@ -234,7 +358,15 @@ export default function Contact() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 p-6 sm:p-8 lg:p-10 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs hover:border-primary/40 hover:shadow-terra-lg transition-all duration-300"
           >
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <form
+              onSubmit={handleSubmit}
+              onFocus={() => {
+                if (isTurnstileDomain && !shouldLoadTurnstile) {
+                  setShouldLoadTurnstile(true);
+                }
+              }}
+              className="flex flex-col gap-5"
+            >
               {/* Formspree Honeypot (invisible to humans & screen readers) */}
               <div
                 aria-hidden="true"
@@ -353,6 +485,21 @@ export default function Contact() {
                   className="w-full px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/70 text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body text-sm resize-y"
                 />
               </div>
+
+              {isTurnstileDomain && (
+                <div className="flex flex-col gap-2">
+                  <div ref={turnstileContainerRef} className="min-h-[65px]" />
+                  {turnstileUnavailable && (
+                    <p className="inline-flex items-center gap-1.5 font-label text-xs text-on-surface-variant">
+                      <ShieldCheck className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span>
+                        Security widget could not load here — you can still submit or email{' '}
+                        {SITE_INFO.email}.
+                      </span>
+                    </p>
+                  )}
+                </div>
+              )}
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                 <motion.button
