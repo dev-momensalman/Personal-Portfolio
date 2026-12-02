@@ -1,0 +1,29 @@
+# Momen Salman — Flutter & Mobile Architect
+
+> Official portfolio of Momen Salman (مؤمن سلمان), a Flutter & Cross-Platform Mobile App Developer and Computer Engineering undergraduate (Class of 2027) based in Red Sea, Egypt. Specializes in production Android & iOS applications built with Flutter, Dart, Clean Architecture, BLoC, Provider, and offline-first Hive NoSQL persistence.
+
+## Primary Profile
+- Full Name: Momen Salman (Momen Hassan Mohamed)
+- Role: Flutter & Mobile Architect | Computer Engineering Student
+- Experience: 2+ years building mobile and hardware-connected software
+- Location: Red Sea, Egypt (Open to Remote Worldwide & Hybrid in Egypt)
+- Official Website: https://www.momen.info/
+- Full AI Context Document: https://www.momen.info/llms-full.txt
+- Email: momensalman.dev@gmail.com
+- GitHub: https://github.com/dev-momensalman
+- LinkedIn: https://linkedin.com/in/momensalman
+
+## Flagship Published Application
+- [Khaleek Momen (خليك مؤمن) on Google Play](https://play.google.com/store/apps/details?id=com.islamicaudiohub.islamic_audio_hub&pli=1): Live production Android app with 100+ active users featuring Quran audio playback, prayer times, Adhan scheduling, live radio, offline-first Hive NoSQL caching, daily Azkar counters, and a Qibla compass with Arabic/English localization.
+
+## Engineering Repositories
+- [IoT Smart Controller](https://github.com/dev-momensalman/IOT_Controller): Flutter & Bluetooth Classic mobile controller for real-time embedded hardware movement, speed regulation, and mode switching.
+- [Weather App](https://github.com/dev-momensalman/Weather_App): Flutter real-time weather application built with Clean Architecture, BLoC state management, and REST API error resilience.
+
+## Verified Training & Certifications (2025–Present)
+- Cross-Platform Mobile Development — Hybrid Training (Alexandria, Dec 2025 – Present)
+- Web Data Analysis & Power BI — Microsoft Egypt & MCIT "Tawar We Ghayar" (Oct 2025)
+- SCADA Systems & Operations Control — Egyptian Electricity Transmission Co. (EETC, Jul – Aug 2025)
+
+## Education
+- B.Sc. in Computer Engineering — High Institute of Engineering and Technology (BHI), El Behira, Egypt (2023 – 2027 Expected)

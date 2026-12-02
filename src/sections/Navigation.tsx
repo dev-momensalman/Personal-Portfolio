@@ -283,7 +283,7 @@ export default function Navigation() {
                   scrollToSection(tab.href);
                 }}
                 className={`relative flex flex-col items-center justify-center w-16 h-12 gap-0.5 rounded-xl transition-colors ${
-                  isActive ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface'
+                  isActive ? 'text-primary-dark font-bold' : 'text-on-surface-variant hover:text-on-surface'
                 }`}
               >
                 {isActive && (

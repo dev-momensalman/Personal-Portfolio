@@ -1,15 +1,17 @@
+import { Suspense, lazy } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
 import Navigation from './sections/Navigation';
 import Hero from './sections/Hero';
-import About from './sections/About';
-import Skills from './sections/Skills';
-import Experience from './sections/Experience';
-import Certifications from './sections/Certifications';
-import Education from './sections/Education';
-import Projects from './sections/Projects';
-import Contact from './sections/Contact';
-import Footer from './sections/Footer';
+
+const About = lazy(() => import('./sections/About'));
+const Skills = lazy(() => import('./sections/Skills'));
+const Experience = lazy(() => import('./sections/Experience'));
+const Certifications = lazy(() => import('./sections/Certifications'));
+const Education = lazy(() => import('./sections/Education'));
+const Projects = lazy(() => import('./sections/Projects'));
+const Contact = lazy(() => import('./sections/Contact'));
+const Footer = lazy(() => import('./sections/Footer'));
 
 function App() {
   return (
@@ -18,15 +20,19 @@ function App() {
         <Navigation />
         <main className="flex-1 w-full">
           <Hero />
-          <About />
-          <Skills />
-          <Experience />
-          <Certifications />
-          <Education />
-          <Projects />
-          <Contact />
+          <Suspense fallback={<div className="min-h-[40vh]" aria-hidden="true" />}>
+            <About />
+            <Skills />
+            <Experience />
+            <Certifications />
+            <Education />
+            <Projects />
+            <Contact />
+          </Suspense>
         </main>
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
         <Toaster position="bottom-right" richColors />
       </div>
     </MotionConfig>

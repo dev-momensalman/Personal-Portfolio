@@ -135,7 +135,7 @@ export default function Footer() {
               onClick={scrollToTop}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-1.5 text-primary hover:text-primary-dark font-label text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 text-primary-dark hover:text-on-primary-container font-label text-xs font-bold transition-colors"
             >
               <ArrowUp className="w-3.5 h-3.5" />
               <span>Back to top</span>

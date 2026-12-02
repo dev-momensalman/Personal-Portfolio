@@ -243,7 +243,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Download ${project.title} on Google Play`}
+            aria-label={`${project.demoLabel ?? 'Live App'} — Download ${project.title}`}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-dark text-white font-label text-xs font-bold shadow-xs hover:shadow-md transition-all"

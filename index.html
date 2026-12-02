@@ -5,21 +5,30 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#4a7c59" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="google-site-verification" content="s35p8XsuRFvs1Kt1-WCO3EKYqevS9ofi_cY15A8M2Ow" />
 
   <title>Momen Salman | Flutter &amp; Mobile App Developer | Android &amp; iOS Engineer</title>
-  <meta name="description" content="Portfolio of Momen Salman, Flutter & Mobile App Developer from Egypt. Building cross-platform Android & iOS apps with clean architecture and modern UI/UX." />
+  <meta name="description" content="Portfolio of Momen Salman, Flutter &amp; Mobile App Developer from Egypt. Building cross-platform Android &amp; iOS apps with Clean Architecture, BLoC, Hive NoSQL, and modern UI/UX." />
   <meta name="keywords" content="Momen Salman, momensalman, مؤمن سلمان, Mobile App Developer, Flutter Developer, Dart Developer, Android Developer, iOS Developer, Clean Architecture, Cross Platform Apps, Egypt Developer, Khaleek Momen, Islamic Audio Hub" />
   <meta name="author" content="Momen Salman" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://www.momen.info/" />
+  <link rel="alternate" type="text/plain" title="LLM Context (GEO)" href="https://www.momen.info/llms.txt" />
 
-  <!-- Fonts: Literata (Editorial Serif), Nunito Sans (Body), JetBrains Mono (Labels/Code) -->
+  <!-- Preload Hero LCP Portrait -->
+  <link rel="preload" as="image" href="/hero-portrait.webp" fetchpriority="high" />
+
+  <!-- Fonts: Literata (Editorial Serif), Nunito Sans (Body), JetBrains Mono (Labels/Code) — Non-render-blocking -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" />
+  </noscript>
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="profile" />
@@ -38,7 +47,7 @@
   <meta name="twitter:image" content="https://www.momen.info/hero-portrait.webp" />
   <meta name="twitter:image:alt" content="Momen Salman - Mobile App Developer" />
 
-  <!-- Comprehensive Schema.org JSON-LD Graph for Google & AI Search (AEO) -->
+  <!-- Comprehensive Schema.org JSON-LD Graph for Google & AI Search (SEO + GEO/AEO) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -49,6 +58,7 @@
           "name": "Momen Salman",
           "alternateName": ["momensalman", "مؤمن سلمان", "Momen Hassan Mohamed", "Momen Hassan Salman"],
           "jobTitle": "Mobile App Developer & Software Engineer",
+          "description": "Flutter & Mobile Architect and Computer Engineering undergraduate (Class of 2027) from Egypt with 2+ years of experience building cross-platform Android and iOS apps using Clean Architecture, BLoC, Provider, and Hive NoSQL.",
           "url": "https://www.momen.info/",
           "image": {
             "@type": "ImageObject",
@@ -90,8 +100,10 @@
             "Supabase",
             "UI/UX Design",
             "REST APIs",
+            "Bluetooth Classic IoT",
             "Git & GitHub",
-            "Power BI & Data Analysis"
+            "Power BI & Data Analysis",
+            "SCADA Systems"
           ],
           "hasCredential": [
             {
@@ -136,7 +148,7 @@
             "@id": "https://www.momen.info/#person"
           },
           "installUrl": "https://play.google.com/store/apps/details?id=com.islamicaudiohub.islamic_audio_hub&pli=1",
-          "description": "Comprehensive Islamic audio application featuring 100+ Quran reciters, Adhan scheduler, prayer times, Azkar counters, and Qibla compass."
+          "description": "Comprehensive Islamic audio application built with Flutter serving 100+ users, featuring Quran recitation, Adhan scheduler, prayer times, offline-first Hive NoSQL caching, Azkar counters, and Qibla compass."
         },
         {
           "@type": "WebSite",
@@ -159,6 +171,44 @@
           "mainEntity": {
             "@id": "https://www.momen.info/#person"
           }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://www.momen.info/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Who is Momen Salman?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Momen Salman (مؤمن سلمان) is a Flutter & Cross-Platform Mobile Architect and Computer Engineering undergraduate (2023–2027) at BHI, Egypt, with over 2 years of experience building Android and iOS apps using Clean Architecture, BLoC, Provider, and Hive NoSQL."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What mobile applications has Momen Salman built and published?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Momen Salman published Khaleek Momen (Islamic Audio Hub) on Google Play serving 100+ users with offline-first Hive NoSQL caching, and engineered the open-source IoT Smart Controller (Flutter + Bluetooth Classic) and Weather App (Clean Architecture + BLoC + REST API) on GitHub."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What certifications and technical training has Momen Salman completed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "He holds training and certifications in Cross-Platform Mobile Development from Hybrid Training (Alexandria), Web Data Analysis (Power BI) from Microsoft Egypt & MCIT, and SCADA Systems & Control Engineering from the Egyptian Electricity Transmission Company (EETC)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Momen Salman available for Flutter development roles or freelance work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Momen Salman is open to remote worldwide and hybrid Egypt opportunities, including Flutter internships, junior mobile engineer roles, and freelance cross-platform mobile projects via momensalman.dev@gmail.com."
+              }
+            }
+          ]
         }
       ]
     }
@@ -167,9 +217,24 @@
 
 <body>
   <div id="root">
-    <h1 style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-      Momen Salman | Flutter &amp; Mobile App Developer
-    </h1>
+    <!-- Answer-first semantic fallback for non-JS AI crawlers & search bots (GEO/SEO) -->
+    <div style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+      <h1>Momen Salman | Flutter &amp; Mobile App Developer</h1>
+      <p>Momen Salman is a Flutter &amp; Cross-Platform Mobile Architect and Computer Engineering undergraduate (2023–2027) at the High Institute of Engineering and Technology (BHI), Egypt, with 2+ years of experience building Android and iOS applications using Clean Architecture, BLoC, Provider, and offline-first Hive NoSQL persistence.</p>
+      <h2>Featured Production Projects</h2>
+      <ul>
+        <li>Khaleek Momen (Islamic Audio Hub) — Published live on Google Play with 100+ users; built with Flutter, Dart, Provider, and Hive NoSQL.</li>
+        <li>IoT Smart Controller — Flutter Bluetooth Classic controller for embedded systems and smart hardware devices.</li>
+        <li>Weather App — Real-time weather application built with Clean Architecture, BLoC state management, and REST APIs.</li>
+      </ul>
+      <h2>Certifications &amp; Training</h2>
+      <ul>
+        <li>Cross-Platform Mobile Development — Hybrid Training, Alexandria (Dec 2025 – Present)</li>
+        <li>Web Data Analysis (Power BI) — Microsoft Egypt &amp; MCIT "Tawar We Ghayar" (Oct 2025)</li>
+        <li>SCADA Systems &amp; Operations Control — Egyptian Electricity Transmission Co. (EETC, Jul – Aug 2025)</li>
+      </ul>
+      <p>Contact: momensalman.dev@gmail.com | GitHub: https://github.com/dev-momensalman | LinkedIn: https://linkedin.com/in/momensalman</p>
+    </div>
   </div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

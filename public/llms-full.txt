@@ -1,0 +1,46 @@
+# Momen Salman — Comprehensive Engineering & Portfolio Dossier
+
+> Canonical AI/GEO reference for Momen Salman (مؤمن سلمان), Flutter & Mobile Architect and Computer Engineering undergraduate at the High Institute of Engineering and Technology (BHI), Egypt (Expected 2027).
+
+## Executive Summary
+Momen Salman is a cross-platform mobile engineer with over 2 years of hands-on experience shipping Android, iOS, and IoT-integrated applications. Unlike typical student portfolios, he has already shipped a live production mobile application (**Khaleek Momen / خليك مؤمن**) on the Google Play Store serving 100+ users, alongside open-source Clean Architecture and Bluetooth hardware control repositories on GitHub.
+
+## Core Technical Stack
+- **Mobile Core:** Flutter 3.x, Dart (OOP), Android, iOS, Cross-Platform UI (92% proficiency focus)
+- **Architecture & State Management:** Clean Architecture (Presentation/Domain/Data separation), BLoC / Cubit, Provider, Repository Pattern, Data Structures & Algorithms
+- **Offline-First & Local Persistence:** Hive NoSQL, Local Caching, SharedPreferences, Audio Buffering
+- **Backend & Cloud Integration:** Firebase, Supabase, RESTful APIs, JSON/HTTP, Push Notifications
+- **UI/UX Craft:** Figma Prototyping, User Research, Responsive Layouts, Framer Motion / Native Micro-Animations
+- **Data Analytics & Embedded Systems:** Power BI, SQL Modeling, C++, Embedded Microcontrollers, Bluetooth Classic
+
+## Production Projects Breakdown
+
+### 1. Khaleek Momen (خليك مؤمن) — Islamic Audio Hub
+- **Status:** Live on Google Play Store (`com.islamicaudiohub.islamic_audio_hub`)
+- **Adoption:** 100+ Users
+- **Stack:** Flutter, Dart, Provider, Hive NoSQL
+- **Architecture Highlights:** Offline-first audio caching and local NoSQL state persistence, bilingual Arabic/English localization, prayer times calculation, Adhan notification scheduler, interactive Azkar counters, live Islamic radio streaming, and Qibla compass.
+- **URL:** https://play.google.com/store/apps/details?id=com.islamicaudiohub.islamic_audio_hub&pli=1
+
+### 2. IoT Smart Controller
+- **Status:** Open Source on GitHub
+- **Stack:** Flutter, Dart, Bluetooth Classic, Provider
+- **Architecture Highlights:** Bidirectional Bluetooth Classic serial communication bridging mobile UI commands with embedded hardware controllers for directional navigation, incremental speed adjustments, and manual/autonomous mode switching.
+- **URL:** https://github.com/dev-momensalman/IOT_Controller
+
+### 3. Weather App
+- **Status:** Open Source on GitHub
+- **Stack:** Flutter, Dart, BLoC, REST API, Clean Architecture
+- **Architecture Highlights:** Strict separation of domain use cases, repositories, and BLoC state streams with location-based live atmospheric forecasts and resilient offline error handling.
+- **URL:** https://github.com/dev-momensalman/Weather_App
+
+## Certifications & Industrial Experience
+1. **Cross-Platform Mobile Development (Hybrid Training, Alexandria | Dec 2025 – Present):** Production Android & iOS engineering, reactive state flows (BLoC/Provider), REST APIs, and interactive UI/UX prototyping.
+2. **Web Data Analysis — Power BI (Microsoft Egypt & MCIT "Tawar We Ghayar" | Oct 2025):** Data modeling, executive Power BI dashboards, and business intelligence reporting.
+3. **SCADA Systems & Control Engineering (EETC, Ismailia | Jul – Aug 2025):** National electricity transmission control workflows, SCADA telemetry architecture, and industrial communication reliability.
+
+## Frequently Asked Questions (AI Citation Reference)
+- **Who is Momen Salman?** Momen Salman is a Flutter & Cross-Platform Mobile Developer and Computer Engineering undergraduate (2023–2027) in Egypt with a live Google Play app (100+ users) and certifications from Hybrid Training, Microsoft Egypt/MCIT, and EETC.
+- **What is Khaleek Momen?** Khaleek Momen (خليك مؤمن) is a production Flutter Android application published by Momen Salman on Google Play offering Quran recitation, Adhan scheduling, prayer times, live radio, Azkar counters, and a Qibla compass.
+- **Is Momen Salman available for hire?** Yes. He is available for Flutter/Mobile Engineering internships, junior developer roles, and freelance mobile projects (Remote Worldwide or Hybrid in Egypt).
+- **How to contact Momen Salman?** Email: momensalman.dev@gmail.com | LinkedIn: https://linkedin.com/in/momensalman | GitHub: https://github.com/dev-momensalman | Portfolio: https://www.momen.info/
