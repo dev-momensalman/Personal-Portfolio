@@ -9,6 +9,8 @@ import { SITE_INFO } from '../data/portfolioData';
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [lastSubmittedAt, setLastSubmittedAt] = useState(0);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -18,6 +20,37 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // Bot honeypot trap: silently succeed without hitting Formspree quota
+    if (honeypot.trim() !== '') {
+      setIsSuccess(true);
+      return;
+    }
+
+    // Simple client-side rate-limit cooldown (30s)
+    const now = Date.now();
+    if (now - lastSubmittedAt < 30_000) {
+      toast.error('Please wait a moment before sending another message.');
+      return;
+    }
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (trimmedName.length < 2 || trimmedName.length > 100) {
+      toast.error('Please enter your name (2–100 characters).');
+      return;
+    }
+    if (trimmedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      toast.error('Please enter a valid email address.');
+      return;
+    }
+    if (trimmedMessage.length < 10 || trimmedMessage.length > 2000) {
+      toast.error('Please enter a message between 10 and 2000 characters.');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -27,10 +60,17 @@ export default function Contact() {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: formData.subject,
+          message: trimmedMessage,
+          _gotcha: honeypot,
+        }),
       });
 
       if (response.ok) {
+        setLastSubmittedAt(Date.now());
         setIsSuccess(true);
         toast.success('Message sent! I will get back to you within 24 hours.');
         setFormData({
@@ -195,6 +235,23 @@ export default function Contact() {
             className="lg:col-span-7 p-6 sm:p-8 lg:p-10 rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-xs hover:border-primary/40 hover:shadow-terra-lg transition-all duration-300"
           >
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              {/* Formspree Honeypot (invisible to humans & screen readers) */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] w-px h-px overflow-hidden opacity-0 pointer-events-none"
+              >
+                <label htmlFor="contactCompanyWebsite">Leave this field empty</label>
+                <input
+                  id="contactCompanyWebsite"
+                  name="_gotcha"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               <div className="flex flex-col gap-1">
                 <h3 className="font-headline text-xl sm:text-2xl font-bold text-on-surface">
                   Send a Message
@@ -217,6 +274,9 @@ export default function Contact() {
                     name="name"
                     type="text"
                     required
+                    minLength={2}
+                    maxLength={100}
+                    autoComplete="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your name or company"
@@ -236,6 +296,8 @@ export default function Contact() {
                     name="email"
                     type="email"
                     required
+                    maxLength={254}
+                    autoComplete="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="you@company.com"
@@ -283,6 +345,8 @@ export default function Contact() {
                   name="message"
                   rows={4}
                   required
+                  minLength={10}
+                  maxLength={2000}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Describe your timeline, platform goals, or project scope..."
