@@ -5,25 +5,24 @@ import ShareButton from '../components/ShareButton';
 import { HERO_METRICS, SITE_INFO } from '../data/portfolioData';
 
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.05,
+      staggerChildren: 0.05,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 1, y: 10 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
       type: 'spring' as const,
-      stiffness: 140,
-      damping: 22,
+      stiffness: 220,
+      damping: 26,
     },
   },
 };
@@ -198,9 +197,9 @@ export default function Hero() {
 
           {/* Right Visual Showcase: Organic Avatar Frame & Concentric Rings */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            initial={{ opacity: 1, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.15 }}
+            transition={{ type: 'spring', stiffness: 180, damping: 24 }}
             className="order-1 lg:order-2 lg:col-span-5 flex justify-center items-center relative pt-2 lg:pt-0"
           >
             <div className="relative w-[196px] h-[196px] sm:w-80 sm:h-80 lg:w-[348px] lg:h-[348px] flex items-center justify-center animate-float-slow">
