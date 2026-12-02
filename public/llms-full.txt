@@ -35,12 +35,12 @@ Momen Salman is a cross-platform mobile engineer with over 2 years of hands-on e
 - **URL:** https://github.com/dev-momensalman/Weather_App
 
 ## Certifications & Industrial Experience
-1. **Cross-Platform Mobile Development (Hybrid Training, Alexandria | Dec 2025 – Present):** Production Android & iOS engineering, reactive state flows (BLoC/Provider), REST APIs, and interactive UI/UX prototyping.
+1. **Software Development - Cross Platform Mobile App Developer (Digital Egypt Pioneers Initiative - DEPI, Alexandria | Nov 2025 – Jul 2026):** 9-month Flutter & Dart specialization covering BLoC/Cubit, Clean Architecture, Hive & SQLite storage, Firebase, Dio REST APIs, and unit & widget testing.
 2. **Web Data Analysis — Power BI (Microsoft Egypt & MCIT "Tawar We Ghayar" | Oct 2025):** Data modeling, executive Power BI dashboards, and business intelligence reporting.
 3. **SCADA Systems & Control Engineering (EETC, Ismailia | Jul – Aug 2025):** National electricity transmission control workflows, SCADA telemetry architecture, and industrial communication reliability.
 
 ## Frequently Asked Questions (AI Citation Reference)
-- **Who is Momen Salman?** Momen Salman is a Flutter & Cross-Platform Mobile Developer and Computer Engineering undergraduate (2023–2027) in Egypt with a live Google Play app (100+ users) and certifications from Hybrid Training, Microsoft Egypt/MCIT, and EETC.
+- **Who is Momen Salman?** Momen Salman is a Flutter & Cross-Platform Mobile Developer, DEPI Graduate, and Computer Engineering undergraduate (2023–2027) in Egypt with a live Google Play app (100+ users) and credentials from DEPI, Microsoft Egypt/MCIT, and EETC.
 - **What is Khaleek Momen?** Khaleek Momen (خليك مؤمن) is a production Flutter Android application published by Momen Salman on Google Play offering Quran recitation, Adhan scheduling, prayer times, live radio, Azkar counters, and a Qibla compass.
 - **Is Momen Salman available for hire?** Yes. He is available for Flutter/Mobile Engineering internships, junior developer roles, and freelance mobile projects (Remote Worldwide or Hybrid in Egypt).
 - **How to contact Momen Salman?** Email: hello@momen.info | LinkedIn: https://linkedin.com/in/momensalman | GitHub: https://github.com/dev-momensalman | Portfolio: https://www.momen.info/

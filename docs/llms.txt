@@ -20,8 +20,8 @@
 - [IoT Smart Controller](https://github.com/dev-momensalman/IOT_Controller): Flutter & Bluetooth Classic mobile controller for real-time embedded hardware movement, speed regulation, and mode switching.
 - [Weather App](https://github.com/dev-momensalman/Weather_App): Flutter real-time weather application built with Clean Architecture, BLoC state management, and REST API error resilience.
 
-## Verified Training & Certifications (2025–Present)
-- Cross-Platform Mobile Development — Hybrid Training (Alexandria, Dec 2025 – Present)
+## Verified Training & Certifications (2025–2026)
+- Software Development - Cross Platform Mobile App Developer — Digital Egypt Pioneers Initiative (DEPI), Alexandria (Nov 2025 – Jul 2026)
 - Web Data Analysis & Power BI — Microsoft Egypt & MCIT "Tawar We Ghayar" (Oct 2025)
 - SCADA Systems & Operations Control — Egyptian Electricity Transmission Co. (EETC, Jul – Aug 2025)
 
