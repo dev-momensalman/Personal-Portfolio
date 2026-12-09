@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'momen-portfolio-v1';
+const CACHE_VERSION = 'momen-portfolio-v2';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -37,6 +37,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('.pdf')) return;
 
   // Network-first for HTML navigation so portfolio updates appear immediately
   if (request.mode === 'navigate' || request.destination === 'document') {

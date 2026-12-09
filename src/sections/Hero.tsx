@@ -121,6 +121,7 @@ export default function Hero() {
 
               <motion.a
                 href={SITE_INFO.cvUrl}
+                download="Momen_Salman_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.03, y: -2 }}

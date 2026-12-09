@@ -99,7 +99,7 @@ export const SITE_INFO = {
   linkedinDisplay: 'linkedin.com/in/momensalman',
   location: 'Red Sea, Egypt',
   workModel: 'Open for Remote Worldwide & Hybrid in Egypt',
-  cvUrl: 'https://drive.google.com/file/d/1iSkgUMDmavoraUyZL9Ne2aEZzdyefxoP/view?usp=drive_link',
+  cvUrl: `${import.meta.env.BASE_URL}Momen_Salman_CV.pdf`,
   formspreeEndpoint: 'https://formspree.io/f/mlgwoygb',
   portfolioUrl: 'https://www.momen.info/',
   copyrightYear: '2026',

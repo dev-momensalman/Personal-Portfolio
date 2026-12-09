@@ -252,6 +252,7 @@ export default function Navigation() {
                 </a>
                 <a
                   href={SITE_INFO.cvUrl}
+                  download="Momen_Salman_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex items-center justify-center px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/70 text-on-surface font-label text-sm font-bold"
