@@ -221,51 +221,56 @@ export default function Hero({ onOpenCvPreview }: HeroProps) {
             transition={{ type: 'spring', stiffness: 180, damping: 24 }}
             className="order-1 lg:order-2 lg:col-span-5 flex justify-center items-center relative pt-2 lg:pt-0"
           >
-            <div className="relative w-[196px] h-[196px] sm:w-80 sm:h-80 lg:w-[348px] lg:h-[348px] flex items-center justify-center animate-float-slow">
-              {/* Rotating Organic Concentric Ring */}
+            <div className="relative w-[224px] h-[224px] sm:w-[344px] sm:h-[344px] lg:w-[384px] lg:h-[384px] flex items-center justify-center animate-float-slow">
+              {/* Inner Concentric Orbital Ring */}
               <svg
-                className="absolute inset-0 w-full h-full animate-[spin_32s_linear_infinite]"
+                className="absolute inset-0 w-full h-full animate-[spin_32s_linear_infinite] pointer-events-none"
                 fill="none"
-                viewBox="0 0 200 200"
+                viewBox="0 0 240 240"
                 aria-hidden="true"
               >
                 <circle
-                  className="text-primary/30"
-                  cx="100"
-                  cy="100"
-                  r="94"
+                  className="text-primary/25"
+                  cx="120"
+                  cy="120"
+                  r="102"
                   stroke="currentColor"
-                  strokeDasharray="6 8"
-                  strokeWidth="1.5"
+                  strokeDasharray="5 7"
+                  strokeLinecap="round"
+                  strokeWidth="1.4"
                 />
                 <path
                   className="text-primary"
-                  d="M 100,6 A 94,94 0 0 1 194,100"
+                  d="M 120,18 A 102,102 0 0 1 222,120"
                   stroke="currentColor"
                   strokeLinecap="round"
                   strokeWidth="2.5"
                 />
-                <circle className="text-primary" cx="194" cy="100" fill="currentColor" r="4.5" />
+                <circle className="text-primary" cx="222" cy="120" fill="currentColor" r="4" />
               </svg>
 
-              {/* Outer Counter-Rotating Soft Contour */}
+              {/* Outer Counter-Rotating Concentric Ring */}
               <svg
-                className="hidden sm:block absolute -inset-4 w-[calc(100%+2rem)] h-[calc(100%+2rem)] animate-[spin_46s_linear_infinite_reverse] opacity-40"
+                className="absolute inset-0 w-full h-full animate-[spin_48s_linear_infinite_reverse] pointer-events-none"
                 fill="none"
-                viewBox="0 0 220 220"
+                viewBox="0 0 240 240"
                 aria-hidden="true"
               >
-                <path
-                  className="text-secondary"
-                  d="M 110,12 C 160,25 200,60 208,110 C 200,165 160,200 110,208 C 55,200 20,165 12,110 C 20,60 55,25 110,12 Z"
+                <circle
+                  className="text-secondary/35"
+                  cx="120"
+                  cy="120"
+                  r="114"
                   stroke="currentColor"
-                  strokeDasharray="4 6"
-                  strokeWidth="1"
+                  strokeDasharray="3 8"
+                  strokeLinecap="round"
+                  strokeWidth="1.2"
                 />
+                <circle className="text-terra-accent/80" cx="120" cy="6" fill="currentColor" r="2.6" />
               </svg>
 
               {/* Core Portrait Container */}
-              <div className="relative w-[168px] h-[168px] sm:w-72 sm:h-72 lg:w-[304px] lg:h-[304px] rounded-full overflow-hidden p-1.5 sm:p-2 bg-gradient-to-tr from-primary via-primary-container to-secondary-container shadow-xl flex items-center justify-center group">
+              <div className="relative w-[76%] h-[76%] rounded-full overflow-hidden p-1.5 sm:p-2 bg-gradient-to-tr from-primary via-primary-container to-secondary-container shadow-xl flex items-center justify-center group">
                 <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-primary-container/55 via-surface-container-low to-surface-container-lowest flex items-center justify-center relative border-2 border-surface-container-lowest">
                   <img
                     src={`${import.meta.env.BASE_URL}hero-portrait.webp`}
