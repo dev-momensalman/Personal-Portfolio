@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu,
   X,
+  Eye,
   ArrowUpRight,
   Mail,
   LayoutGrid,
@@ -21,7 +22,11 @@ const bottomTabIcons = {
   contact: MessageCircle,
 } as const;
 
-export default function Navigation() {
+interface NavigationProps {
+  onOpenCvPreview: () => void;
+}
+
+export default function Navigation({ onOpenCvPreview }: NavigationProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -177,6 +182,19 @@ export default function Navigation() {
               <Mail className="w-4 h-4" />
             </a>
 
+            <motion.button
+              type="button"
+              onClick={onOpenCvPreview}
+              aria-label="Quick CV Overview"
+              title="Quick CV Overview"
+              whileHover={{ scale: 1.07 }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+              className="w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-surface-container-low border border-outline-variant/70 hover:border-primary text-primary hover:bg-primary hover:text-white flex items-center justify-center shadow-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Eye className="w-4 h-4" />
+            </motion.button>
+
             <button
               type="button"
               aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -250,15 +268,30 @@ export default function Navigation() {
                   <span>Hire Me</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
-                <a
-                  href={SITE_INFO.cvUrl}
-                  download="Momen_Salman_CV.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/70 text-on-surface font-label text-sm font-bold"
-                >
-                  Download CV
-                </a>
+                <div className="flex-1 flex items-stretch rounded-xl bg-surface-container-low border border-outline-variant/70 overflow-hidden">
+                  <a
+                    href={SITE_INFO.cvUrl}
+                    download="Momen_Salman_CV.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 flex items-center justify-center px-3 py-3 text-on-surface font-label text-sm font-bold hover:text-primary transition-colors"
+                  >
+                    Download CV
+                  </a>
+                  <span className="w-px self-stretch my-2 bg-outline-variant/70" aria-hidden="true" />
+                  <button
+                    type="button"
+                    aria-label="Quick CV Overview"
+                    title="Quick CV Overview"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      onOpenCvPreview();
+                    }}
+                    className="px-3.5 flex items-center justify-center bg-primary-container/45 hover:bg-primary text-primary hover:text-white transition-colors"
+                  >
+                    <Eye className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </motion.div>
           </motion.div>

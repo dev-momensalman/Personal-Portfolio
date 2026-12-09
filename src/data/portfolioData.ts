@@ -100,6 +100,7 @@ export const SITE_INFO = {
   location: 'Red Sea, Egypt',
   workModel: 'Open for Remote Worldwide & Hybrid in Egypt',
   cvUrl: `${import.meta.env.BASE_URL}Momen_Salman_CV.pdf`,
+  cvPreviewImage: `${import.meta.env.BASE_URL}cv-preview.webp`,
   formspreeEndpoint: 'https://formspree.io/f/mlgwoygb',
   portfolioUrl: 'https://www.momen.info/',
   copyrightYear: '2026',
@@ -442,3 +443,107 @@ export const PROJECTS: ProjectItem[] = [
     footerMeta: 'Clean Architecture',
   },
 ];
+
+export interface CvQuickStat {
+  value: string;
+  label: string;
+  tone: 'primary' | 'secondary' | 'tertiary' | 'terra';
+}
+
+export interface CvSkillGroup {
+  category: string;
+  items: string[];
+}
+
+export interface CvProjectSummary {
+  title: string;
+  badge: string;
+  linkLabel?: string;
+  linkUrl?: string;
+  highlight: string;
+}
+
+export const CV_QUICK_OVERVIEW = {
+  fullName: 'Momen Hassan Mohamed',
+  title: 'Flutter and Cross-Platform Mobile App Developer',
+  location: 'Red Sea, Egypt',
+  documentMeta: 'ATS-Ready • 1 Page A4',
+  quickStats: [
+    { value: '2+ Years', label: 'Mobile Dev', tone: 'primary' },
+    { value: '100+ Users', label: 'Google Play', tone: 'terra' },
+    { value: '117 Tests', label: 'CI/CD Suite', tone: 'primary' },
+    { value: '3 Certs', label: 'DEPI / MS / EETC', tone: 'secondary' },
+  ] as CvQuickStat[],
+  summaryBullets: [
+    '2+ years building production Android & iOS applications using Flutter, Dart, and Cross-Platform Mobile Development best practices.',
+    'Specialized in Feature-First Clean Architecture, BLoC, Cubit, Provider state management, Dio REST APIs, Firebase, and offline-first Hive NoSQL persistence.',
+    'Published Google Play developer serving 100+ active users with Arabic & English Localization, and 9-month DEPI Flutter track graduate (3+ modular apps delivered).',
+    'Experienced with GitHub Actions CI/CD, Unit & Widget Testing (117 automated tests), and certified in Power BI (Microsoft & MCIT) and SCADA Systems (EETC).',
+  ],
+  skills: [
+    {
+      category: 'Mobile & Architecture',
+      items: ['Flutter 3.x', 'Dart (OOP, Null Safety)', 'Clean Architecture', 'BLoC / Cubit', 'Provider', 'get_it DI', 'Localization (l10n)'],
+    },
+    {
+      category: 'Backend, Storage & Testing',
+      items: ['Firebase (Auth, Firestore, FCM)', 'Supabase', 'REST API (Dio)', 'Hive NoSQL', 'SQLite', 'Unit & Widget Testing', 'GitHub Actions CI/CD'],
+    },
+    {
+      category: 'Hardware, IoT & Analytics',
+      items: ['Bluetooth Classic', 'BLE (GATT)', 'Embedded Systems', 'SCADA Systems', 'Power BI', 'SQL', 'Figma UI/UX'],
+    },
+  ] as CvSkillGroup[],
+  experience: [
+    {
+      role: 'Mobile App Development Trainee (Flutter)',
+      organization: 'Digital Egypt Pioneers Initiative (DEPI)',
+      period: 'Nov 2025 – Jul 2026',
+      location: 'Alexandria, Egypt (Hybrid)',
+      highlight: '9-month intensive track; built 3+ modular Flutter apps with Clean Architecture, BLoC/Cubit, Hive, Firebase, and automated unit & widget tests.',
+    },
+    {
+      role: 'Data Analyst Trainee (Power BI)',
+      organization: 'Microsoft Egypt & MCIT – "Tawar We Ghayar"',
+      period: 'Oct 2025',
+      location: 'Remote, Egypt',
+      highlight: '1-month intensive analytics training; built interactive Power BI dashboards and normalized SQL data models.',
+    },
+    {
+      role: 'Operations, Control & Communication Trainee',
+      organization: 'Egyptian Electricity Transmission Co. (EETC)',
+      period: 'Jul – Aug 2025',
+      location: 'Ismailia, Egypt',
+      highlight: '2-month engineering training analyzing national grid SCADA systems, real-time telemetry, and industrial protocols.',
+    },
+  ],
+  projects: [
+    {
+      title: 'Khaleek Momen – Islamic Audio Hub',
+      badge: 'Google Play • 100+ Users',
+      linkLabel: 'Google Play',
+      linkUrl: 'https://play.google.com/store/apps/details?id=com.islamicaudiohub.islamic_audio_hub',
+      highlight: '6+ core modules (Quran audio, Adhan, radio, Azkar, Qibla) with Arabic RTL / English LTR Localization and offline-first Hive NoSQL caching.',
+    },
+    {
+      title: 'OBD Vision – Vehicle Diagnostics Platform',
+      badge: 'BLE GATT • 117 CI Tests',
+      linkLabel: 'GitHub',
+      linkUrl: 'https://github.com/dev-momensalman/OBD',
+      highlight: '10-module Feature-First Clean Architecture Flutter app with ESP32 BLE GATT telemetry, Supabase Auth, and deterministic RuleEngine + AI.',
+    },
+    {
+      title: 'IoT Smart Controller & Weather App',
+      badge: 'Bluetooth & REST API',
+      linkLabel: 'GitHub',
+      linkUrl: 'https://github.com/dev-momensalman',
+      highlight: 'Hardware Bluetooth Classic robot controller (Provider) & real-time BLoC Clean Architecture weather forecast client.',
+    },
+  ] as CvProjectSummary[],
+  education: {
+    degree: 'Bachelor of Science in Computer Engineering (B.Sc.)',
+    school: 'High Institute of Engineering and Technology (BHI) • El Behira, Egypt',
+    period: 'Sep 2023 – Jun 2027 (Expected)',
+    coursework: 'OOP, Clean Code, Data Structures & Algorithms, Cross-Platform Mobile Dev, Embedded Systems, SQL, Computer Networks.',
+  },
+};

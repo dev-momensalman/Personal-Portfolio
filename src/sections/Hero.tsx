@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Download, Eye, Github, Linkedin, Mail } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import ShareButton from '../components/ShareButton';
 import { HERO_METRICS, SITE_INFO } from '../data/portfolioData';
@@ -34,7 +34,11 @@ const metricAccentClass = {
   terra: 'text-terra-accent',
 } as const;
 
-export default function Hero() {
+interface HeroProps {
+  onOpenCvPreview: () => void;
+}
+
+export default function Hero({ onOpenCvPreview }: HeroProps) {
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
     if (element) {
@@ -119,19 +123,33 @@ export default function Hero() {
                 <ArrowDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-y-0.5 transition-transform" />
               </motion.button>
 
-              <motion.a
-                href={SITE_INFO.cvUrl}
-                download="Momen_Salman_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-3 sm:py-3.5 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/80 hover:border-primary text-on-surface hover:text-primary font-label text-xs sm:text-sm font-bold shadow-xs hover:shadow-md transition-all group whitespace-nowrap"
-              >
-                <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary group-hover:translate-y-0.5 transition-transform" />
-                <span>Download CV</span>
-              </motion.a>
+              <div className="inline-flex items-stretch rounded-full bg-surface-container-low border border-outline-variant/80 hover:border-primary/80 shadow-xs hover:shadow-md transition-all overflow-hidden">
+                <motion.a
+                  href={SITE_INFO.cvUrl}
+                  download="Momen_Salman_CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 pl-3.5 pr-2.5 sm:pl-6 sm:pr-4 py-3 sm:py-3.5 hover:bg-surface-container text-on-surface hover:text-primary font-label text-xs sm:text-sm font-bold transition-colors group whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary group-hover:translate-y-0.5 transition-transform shrink-0" />
+                  <span>Download CV</span>
+                </motion.a>
+                <span className="w-px self-stretch my-2 bg-outline-variant/70" aria-hidden="true" />
+                <motion.button
+                  type="button"
+                  onClick={onOpenCvPreview}
+                  aria-label="Quick CV Overview"
+                  title="Quick CV Overview"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                  className="inline-flex items-center justify-center min-w-[42px] sm:min-w-[48px] px-2.5 sm:px-3.5 bg-primary-container/45 hover:bg-primary text-primary hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <Eye className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+                </motion.button>
+              </div>
             </motion.div>
 
             {/* Verified Channels & Social Links */}
