@@ -1,0 +1,4 @@
+* text=auto
+docs/** linguist-vendored
+dist/** linguist-vendored
+node_modules/** linguist-vendored

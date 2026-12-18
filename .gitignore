@@ -22,3 +22,10 @@ dist-ssr/
 *.njsproj
 *.sln
 *.sw?
+
+# Internal AI agent metadata & local audits
+.agents/
+AGENTS.md
+skills-lock.json
+PORTFOLIO_ANALYSIS.md
+
