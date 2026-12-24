@@ -13,11 +13,12 @@
 - GitHub: https://github.com/dev-momensalman
 - LinkedIn: https://linkedin.com/in/momensalman
 
-## Flagship Published Application
+## Published Applications on Google Play
 - [Khaleek Momen (خليك مؤمن) on Google Play](https://play.google.com/store/apps/details?id=com.islamicaudiohub.islamic_audio_hub&pli=1): Live production Android app with 100+ active users featuring Quran audio playback, prayer times, Adhan scheduling, live radio, offline-first Hive NoSQL caching, daily Azkar counters, and a Qibla compass with Arabic/English localization.
+- [Arduino Bluetooth Car (RC) on Google Play](https://play.google.com/store/apps/details?id=com.rccontroller.rc_controller): Live production Android robotics & IoT controller built with Flutter and Bluetooth Classic, featuring a zero-latency D-Pad, 4-speed PWM gearbox, E-STOP safety button, live Serial Terminal, and built-in Arduino C++ Watchdog firmware.
 
 ## Engineering Repositories
-- [IoT Smart Controller](https://github.com/dev-momensalman/IOT_Controller): Flutter & Bluetooth Classic mobile controller for real-time embedded hardware movement, speed regulation, and mode switching.
+- [IOT_Controller](https://github.com/dev-momensalman/IOT_Controller): Source code for Arduino Bluetooth Car (RC) — Flutter & Bluetooth Classic mobile controller for embedded robotics and DIY IoT builds.
 - [Weather App](https://github.com/dev-momensalman/Weather_App): Flutter real-time weather application built with Clean Architecture, BLoC state management, and REST API error resilience.
 
 ## Verified Training & Certifications (2025–2026)

@@ -3,7 +3,7 @@
 > Canonical AI/GEO reference for Momen Salman (مؤمن سلمان), Flutter & Mobile Architect and Computer Engineering undergraduate at the High Institute of Engineering and Technology (BHI), Egypt (Expected 2027).
 
 ## Executive Summary
-Momen Salman is a cross-platform mobile engineer with over 2 years of hands-on experience shipping Android, iOS, and IoT-integrated applications. Unlike typical student portfolios, he has already shipped a live production mobile application (**Khaleek Momen / خليك مؤمن**) on the Google Play Store serving 100+ users, alongside open-source Clean Architecture and Bluetooth hardware control repositories on GitHub.
+Momen Salman is a cross-platform mobile engineer with over 2 years of hands-on experience shipping Android, iOS, and IoT-integrated applications. Unlike typical student portfolios, he has published **two live production Android applications** on Google Play (**Khaleek Momen / خليك مؤمن** serving 100+ users, and **Arduino Bluetooth Car (RC)**), alongside open-source Clean Architecture and Bluetooth hardware control repositories on GitHub.
 
 ## Core Technical Stack
 - **Mobile Core:** Flutter 3.x, Dart (OOP), Android, iOS, Cross-Platform UI (92% proficiency focus)
@@ -22,11 +22,12 @@ Momen Salman is a cross-platform mobile engineer with over 2 years of hands-on e
 - **Architecture Highlights:** Offline-first audio caching and local NoSQL state persistence, bilingual Arabic/English localization, prayer times calculation, Adhan notification scheduler, interactive Azkar counters, live Islamic radio streaming, and Qibla compass.
 - **URL:** https://play.google.com/store/apps/details?id=com.islamicaudiohub.islamic_audio_hub&pli=1
 
-### 2. IoT Smart Controller
-- **Status:** Open Source on GitHub
-- **Stack:** Flutter, Dart, Bluetooth Classic, Provider
-- **Architecture Highlights:** Bidirectional Bluetooth Classic serial communication bridging mobile UI commands with embedded hardware controllers for directional navigation, incremental speed adjustments, and manual/autonomous mode switching.
-- **URL:** https://github.com/dev-momensalman/IOT_Controller
+### 2. Arduino Bluetooth Car (RC) — IoT Smart Controller
+- **Status:** Live on Google Play Store (`com.rccontroller.rc_controller`) & Open Source on GitHub
+- **Stack:** Flutter, Dart, Bluetooth Classic, Provider, Google AdMob
+- **Architecture Highlights:** Bidirectional Bluetooth Classic serial communication bridging mobile UI commands with embedded hardware controllers (HC-05/HC-06/ESP32) featuring a zero-latency D-Pad, 4-speed PWM gearbox, E-STOP safety cutoff, live Serial Terminal, built-in Arduino C++ Watchdog firmware, R8 optimization, and Android 15/16 Edge-to-Edge support.
+- **Google Play:** https://play.google.com/store/apps/details?id=com.rccontroller.rc_controller
+- **GitHub:** https://github.com/dev-momensalman/IOT_Controller
 
 ### 3. Weather App
 - **Status:** Open Source on GitHub
