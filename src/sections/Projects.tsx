@@ -11,6 +11,7 @@ import {
   Droplets,
   MapPin,
   Images,
+  Mail,
   MessageCircle,
   X,
 } from 'lucide-react';
@@ -291,44 +292,52 @@ function ProjectCard({
       </div>
 
       {/* Action Footer */}
-      <div className="pt-4 flex items-center justify-between gap-3 border-t border-outline-variant/40">
-        {project.demo ? (
-          <motion.a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={
-              project.demo.includes('play.google.com')
-                ? `${project.demoLabel ?? 'Live App'} — Download ${project.title}`
-                : `${project.demoLabel ?? 'Request Access'} — ${project.title}`
-            }
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-dark text-white font-label text-xs font-bold shadow-xs hover:shadow-md transition-all"
-          >
-            {project.demo.includes('play.google.com') ? (
-              <GooglePlayIcon className="w-4 h-4" />
-            ) : (
-              <MessageCircle className="w-4 h-4" />
-            )}
-            <span>{project.demoLabel ?? 'Live App'}</span>
-          </motion.a>
-        ) : project.github ? (
-          <motion.a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View source code for ${project.title} on GitHub`}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/70 hover:border-primary text-on-surface hover:text-primary font-label text-xs font-bold shadow-xs transition-all"
-          >
-            <Github className="w-4 h-4" />
-            <span>Source Repository</span>
-          </motion.a>
-        ) : null}
+      <div className="flex flex-col gap-3">
+        {project.demoNote && (
+          <p className="flex items-start gap-2 px-3 py-2 rounded-xl bg-primary-fixed/40 border border-primary/20 text-[11px] sm:text-xs text-on-surface-variant leading-snug">
+            <Mail className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+            <span>{project.demoNote}</span>
+          </p>
+        )}
+        <div className="pt-4 flex items-center justify-between gap-3 border-t border-outline-variant/40">
+          {project.demo ? (
+            <motion.a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={
+                project.demo.includes('play.google.com')
+                  ? `${project.demoLabel ?? 'Live App'} — Download ${project.title}`
+                  : `${project.demoLabel ?? 'Request Access'} — ${project.title}`
+              }
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-dark text-white font-label text-xs font-bold shadow-xs hover:shadow-md transition-all"
+            >
+              {project.demo.includes('play.google.com') ? (
+                <GooglePlayIcon className="w-4 h-4" />
+              ) : (
+                <MessageCircle className="w-4 h-4" />
+              )}
+              <span>{project.demoLabel ?? 'Live App'}</span>
+            </motion.a>
+          ) : project.github ? (
+            <motion.a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View source code for ${project.title} on GitHub`}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/70 hover:border-primary text-on-surface hover:text-primary font-label text-xs font-bold shadow-xs transition-all"
+            >
+              <Github className="w-4 h-4" />
+              <span>Source Repository</span>
+            </motion.a>
+          ) : null}
 
-        <span className="font-mono text-xs text-on-surface-variant">{project.footerMeta}</span>
+          <span className="font-mono text-xs text-on-surface-variant">{project.footerMeta}</span>
+        </div>
       </div>
     </motion.article>
   );

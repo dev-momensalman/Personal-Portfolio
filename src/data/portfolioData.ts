@@ -85,6 +85,7 @@ export interface ProjectItem {
   github?: string;
   demo?: string;
   demoLabel?: string;
+  demoNote?: string;
   footerMeta: string;
 }
 
@@ -474,8 +475,9 @@ export const PROJECTS: ProjectItem[] = [
       { src: `${import.meta.env.BASE_URL}projects/presenter/screen_05.webp`, caption: 'Bluetooth Pairing & Devices' },
       { src: `${import.meta.env.BASE_URL}projects/presenter/screen_06.webp`, caption: '4-Step Guided Onboarding' },
     ],
-    demo: 'https://wa.me/201101029309?text=Hi%20Momen%2C%20I%27d%20like%20to%20join%20the%20Presenter%20closed%20beta%20on%20Google%20Play.%20My%20Google%20Play%20email%20is%3A%20',
+    demo: 'https://wa.me/201101029309?text=Hi%20Momen%2C%20I%27d%20like%20to%20join%20the%20Presenter%20closed%20beta%20on%20Google%20Play.%0AMy%20Google%20Play%20Gmail%3A%20%5BWrite%20your%20Gmail%20here%5D',
     demoLabel: 'Request Beta Access',
+    demoNote: 'Closed Beta: Tap below and send your Google Play Gmail to receive your personal Play Store opt-in link.',
     footerMeta: 'Android • Native HID',
   },
   {
@@ -600,7 +602,7 @@ export const CV_QUICK_OVERVIEW = {
       title: 'Presenter (ريموت كنترول للكمبيوتر) — Bluetooth HID Slide Remote',
       badge: 'Closed Testing • HID',
       linkLabel: 'Request Beta',
-      linkUrl: 'https://wa.me/201101029309?text=Hi%20Momen%2C%20I%27d%20like%20to%20join%20the%20Presenter%20closed%20beta%20on%20Google%20Play.%20My%20Google%20Play%20email%20is%3A%20',
+      linkUrl: 'https://wa.me/201101029309?text=Hi%20Momen%2C%20I%27d%20like%20to%20join%20the%20Presenter%20closed%20beta%20on%20Google%20Play.%0AMy%20Google%20Play%20Gmail%3A%20%5BWrite%20your%20Gmail%20here%5D',
       highlight: 'Native Kotlin + Flutter Bluetooth HID wireless slide clicker, stage timer, touchpad mouse, keyboard & media remote with zero PC software and bilingual AR/EN support.',
     },
   ] as CvProjectSummary[],
