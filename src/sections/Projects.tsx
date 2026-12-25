@@ -11,6 +11,7 @@ import {
   Droplets,
   MapPin,
   Images,
+  MessageCircle,
   X,
 } from 'lucide-react';
 import { PROJECTS, SITE_INFO, type ProjectItem } from '../data/portfolioData';
@@ -296,12 +297,20 @@ function ProjectCard({
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${project.demoLabel ?? 'Live App'} — Download ${project.title}`}
+            aria-label={
+              project.demo.includes('play.google.com')
+                ? `${project.demoLabel ?? 'Live App'} — Download ${project.title}`
+                : `${project.demoLabel ?? 'Request Access'} — ${project.title}`
+            }
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-dark text-white font-label text-xs font-bold shadow-xs hover:shadow-md transition-all"
           >
-            <GooglePlayIcon className="w-4 h-4" />
+            {project.demo.includes('play.google.com') ? (
+              <GooglePlayIcon className="w-4 h-4" />
+            ) : (
+              <MessageCircle className="w-4 h-4" />
+            )}
             <span>{project.demoLabel ?? 'Live App'}</span>
           </motion.a>
         ) : project.github ? (

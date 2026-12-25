@@ -29,11 +29,11 @@ Momen Salman is a cross-platform mobile engineer with over 2 years of hands-on e
 - **Google Play:** https://play.google.com/store/apps/details?id=com.rccontroller.rc_controller
 - **GitHub:** https://github.com/dev-momensalman/IOT_Controller
 
-### 3. Presenter (برزنتر) — Wireless Bluetooth HID Remote
-- **Status:** Closed Testing on Google Play Store (`com.momensalman.slideremote`)
+### 3. Presenter (ريموت كنترول للكمبيوتر) — Wireless Bluetooth HID Remote
+- **Status:** Closed Testing on Google Play Store (`com.momensalman.slideremote`) — beta access by request via WhatsApp
 - **Stack:** Flutter, Dart, Kotlin, Native Android BluetoothHidDevice, Foreground Service, Google AdMob
 - **Architecture Highlights:** Zero-server Bluetooth HID slide presenter, circular stage timer (100% ad-free), touchpad mouse, phone keyboard, and media/volume remote with full Arabic (RTL) & English localization, 4-step plain-language onboarding, and Android 15/16 Edge-to-Edge support.
-- **Closed Testing Opt-In:** https://play.google.com/apps/testing/com.momensalman.slideremote
+- **Request Beta Access (WhatsApp):** https://wa.me/201101029309?text=Hi%20Momen%2C%20I%27d%20like%20to%20join%20the%20Presenter%20closed%20beta%20on%20Google%20Play.%20My%20Google%20Play%20email%20is%3A%20
 
 ### 4. Weather App
 - **Status:** Open Source on GitHub

@@ -449,7 +449,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'presenter',
     title: 'Presenter',
-    arabicTitle: 'برزنتر',
+    arabicTitle: 'ريموت كنترول للكمبيوتر',
     subtitle: 'Bluetooth HID Slide & PC Remote',
     statusTag: 'Closed Testing • Google Play',
     badgeText: 'Bluetooth HID • Zero PC App',
@@ -464,7 +464,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tone: 'primary',
     image: `${import.meta.env.BASE_URL}presenter-app.webp`,
-    imageAlt: 'Presenter (برزنتر) wireless Bluetooth HID presentation remote app preview by Momen Salman',
+    imageAlt: 'Presenter (ريموت كنترول للكمبيوتر) wireless Bluetooth HID presentation remote app preview by Momen Salman',
     visualType: 'presenter',
     screenshots: [
       { src: `${import.meta.env.BASE_URL}projects/presenter/screen_01.webp`, caption: 'Slide Remote & Stage Timer' },
@@ -474,8 +474,8 @@ export const PROJECTS: ProjectItem[] = [
       { src: `${import.meta.env.BASE_URL}projects/presenter/screen_05.webp`, caption: 'Bluetooth Pairing & Devices' },
       { src: `${import.meta.env.BASE_URL}projects/presenter/screen_06.webp`, caption: '4-Step Guided Onboarding' },
     ],
-    demo: 'https://play.google.com/apps/testing/com.momensalman.slideremote',
-    demoLabel: 'Join Closed Test',
+    demo: 'https://wa.me/201101029309?text=Hi%20Momen%2C%20I%27d%20like%20to%20join%20the%20Presenter%20closed%20beta%20on%20Google%20Play.%20My%20Google%20Play%20email%20is%3A%20',
+    demoLabel: 'Request Beta Access',
     footerMeta: 'Android • Native HID',
   },
   {
@@ -597,10 +597,10 @@ export const CV_QUICK_OVERVIEW = {
       highlight: 'Zero-latency Bluetooth Classic robotics controller with animated 3D car Onboarding, 4-speed PWM gearbox, live Serial Terminal, Firebase & AdMob, and Watchdog Arduino C++ code.',
     },
     {
-      title: 'Presenter (برزنتر) — Bluetooth HID Slide Remote',
+      title: 'Presenter (ريموت كنترول للكمبيوتر) — Bluetooth HID Slide Remote',
       badge: 'Closed Testing • HID',
-      linkLabel: 'Closed Test',
-      linkUrl: 'https://play.google.com/apps/testing/com.momensalman.slideremote',
+      linkLabel: 'Request Beta',
+      linkUrl: 'https://wa.me/201101029309?text=Hi%20Momen%2C%20I%27d%20like%20to%20join%20the%20Presenter%20closed%20beta%20on%20Google%20Play.%20My%20Google%20Play%20email%20is%3A%20',
       highlight: 'Native Kotlin + Flutter Bluetooth HID wireless slide clicker, stage timer, touchpad mouse, keyboard & media remote with zero PC software and bilingual AR/EN support.',
     },
   ] as CvProjectSummary[],
