@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Github,
   ArrowUpRight,
@@ -10,6 +10,8 @@ import {
   Wind,
   Droplets,
   MapPin,
+  Images,
+  X,
 } from 'lucide-react';
 import { PROJECTS, SITE_INFO, type ProjectItem } from '../data/portfolioData';
 
@@ -26,7 +28,40 @@ const TOTAL_CAROUSEL_ITEMS = PROJECTS.length + 1;
 
 export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [galleryProject, setGalleryProject] = useState<ProjectItem | null>(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
   const carouselRef = useRef<HTMLDivElement>(null);
+
+  const openGallery = (project: ProjectItem, startIndex = 0) => {
+    if (!project.screenshots?.length) return;
+    setGalleryProject(project);
+    setGalleryIndex(startIndex);
+  };
+
+  const closeGallery = () => setGalleryProject(null);
+
+  useEffect(() => {
+    if (!galleryProject) return;
+    const total = galleryProject.screenshots?.length ?? 0;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeGallery();
+      } else if (e.key === 'ArrowRight' && total > 1) {
+        setGalleryIndex((i) => (i + 1) % total);
+      } else if (e.key === 'ArrowLeft' && total > 1) {
+        setGalleryIndex((i) => (i - 1 + total) % total);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [galleryProject]);
 
   const handleScroll = () => {
     const el = carouselRef.current;
@@ -86,11 +121,11 @@ export default function Projects() {
           >
             {PROJECTS.map((project) => (
               <div key={project.id} className="snap-center shrink-0 w-[86vw] max-w-[348px]">
-                <ProjectCard project={project} />
+                <ProjectCard project={project} onOpenGallery={openGallery} />
               </div>
             ))}
             <div className="snap-center shrink-0 w-[86vw] max-w-[348px]">
-              <ExploreGitHubCard />
+              <ExploreGitHubCard compact />
             </div>
           </div>
 
@@ -127,7 +162,7 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Desktop 2x2 Balanced Grid (3 Real Projects + Explore GitHub Card) */}
+        {/* Desktop 2x2 Balanced Grid (4 Projects + Full-Width Explore GitHub Banner) */}
         <div className="hidden md:grid md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
           {PROJECTS.map((project, index) => (
             <motion.div
@@ -138,7 +173,7 @@ export default function Projects() {
               transition={{ delay: index * 0.08, type: 'spring', stiffness: 220, damping: 22 }}
               className="flex"
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} onOpenGallery={openGallery} />
             </motion.div>
           ))}
           <motion.div
@@ -146,17 +181,35 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ delay: 0.24, type: 'spring', stiffness: 220, damping: 22 }}
-            className="flex"
+            className="md:col-span-2 flex"
           >
             <ExploreGitHubCard />
           </motion.div>
         </div>
       </div>
+
+      {/* Pixel 9 Pro Screenshot Gallery Lightbox */}
+      <AnimatePresence>
+        {galleryProject?.screenshots && (
+          <ScreenshotLightbox
+            project={galleryProject}
+            index={galleryIndex}
+            onChangeIndex={setGalleryIndex}
+            onClose={closeGallery}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
 
-function ProjectCard({ project }: { project: ProjectItem }) {
+function ProjectCard({
+  project,
+  onOpenGallery,
+}: {
+  project: ProjectItem;
+  onOpenGallery: (project: ProjectItem, startIndex?: number) => void;
+}) {
   const isPrimary = project.tone === 'primary';
 
   return (
@@ -195,7 +248,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         </div>
 
         {/* Visual Showcase Frame */}
-        <ProjectVisual project={project} />
+        <ProjectVisual project={project} onOpenGallery={onOpenGallery} />
 
         {/* Title & Description */}
         <div className="flex flex-col gap-2">
@@ -272,7 +325,13 @@ function ProjectCard({ project }: { project: ProjectItem }) {
   );
 }
 
-function ProjectVisual({ project }: { project: ProjectItem }) {
+function ProjectVisual({
+  project,
+  onOpenGallery,
+}: {
+  project: ProjectItem;
+  onOpenGallery: (project: ProjectItem, startIndex?: number) => void;
+}) {
   if (project.visualType === 'weather') {
     return (
       <div className="w-full h-44 sm:h-52 rounded-xl overflow-hidden relative bg-gradient-to-br from-[#2b5446] via-[#3d6b56] to-[#638873] border border-outline-variant/40 p-4 sm:p-5 flex flex-col justify-between text-white">
@@ -314,57 +373,207 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
     );
   }
 
-  const isIot = project.visualType === 'iot';
+  const isFeatureGraphic = project.visualType === 'iot' || project.visualType === 'presenter';
+  const hasGallery = Boolean(project.screenshots?.length);
+  const bgClass =
+    project.visualType === 'iot'
+      ? 'bg-[#08090C]'
+      : project.visualType === 'presenter'
+        ? 'bg-[#1f3b28]'
+        : 'bg-[#0a4b38]';
 
-  return (
-    <div
-      className={`w-full h-44 sm:h-52 rounded-xl overflow-hidden relative flex items-center justify-center border border-outline-variant/40 ${
-        isIot ? 'bg-[#111518]' : 'bg-[#0a4b38]'
-      }`}
-    >
+  const mediaContent = (
+    <>
       <img
         src={project.image}
         alt={project.imageAlt}
         loading="lazy"
         decoding="async"
-        className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 ${
-          isIot ? 'object-contain p-2' : 'object-cover object-center'
-        }`}
+        className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
-      <span className="absolute bottom-3 left-4 font-headline text-sm sm:text-base text-white font-bold transition-transform duration-300 group-hover:translate-x-1">
-        {project.arabicTitle ? `${project.arabicTitle} • ${project.title}` : project.title}
-      </span>
+      {!isFeatureGraphic && (
+        <>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
+          <span className="absolute bottom-3 left-4 font-headline text-sm sm:text-base text-white font-bold transition-transform duration-300 group-hover:translate-x-1">
+            {project.arabicTitle ? `${project.arabicTitle} • ${project.title}` : project.title}
+          </span>
+        </>
+      )}
+      {hasGallery && (
+        <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white font-label text-[11px] font-semibold shadow-sm transition-colors">
+          <Images className="w-3.5 h-3.5" />
+          <span>{project.screenshots!.length} Screens</span>
+        </span>
+      )}
+    </>
+  );
+
+  if (hasGallery) {
+    return (
+      <button
+        type="button"
+        onClick={() => onOpenGallery(project, 0)}
+        aria-label={`View ${project.screenshots!.length} screenshots for ${project.title}`}
+        className={`w-full h-44 sm:h-52 rounded-xl overflow-hidden relative flex items-center justify-center border border-outline-variant/40 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${bgClass}`}
+      >
+        {mediaContent}
+      </button>
+    );
+  }
+
+  return (
+    <div
+      className={`w-full h-44 sm:h-52 rounded-xl overflow-hidden relative flex items-center justify-center border border-outline-variant/40 ${bgClass}`}
+    >
+      {mediaContent}
     </div>
   );
 }
 
-function ExploreGitHubCard() {
+function ScreenshotLightbox({
+  project,
+  index,
+  onChangeIndex,
+  onClose,
+}: {
+  project: ProjectItem;
+  index: number;
+  onChangeIndex: (idx: number) => void;
+  onClose: () => void;
+}) {
+  const screenshots = project.screenshots ?? [];
+  const current = screenshots[index];
+  const total = screenshots.length;
+
+  return (
+    <motion.div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${project.title} screenshot gallery`}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-2xl max-h-[94vh] rounded-2xl bg-surface-container-lowest border border-outline-variant/70 shadow-2xl flex flex-col overflow-hidden"
+      >
+        {/* Header */}
+        <div className="px-4 sm:px-6 py-3.5 border-b border-outline-variant/50 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="font-headline text-sm sm:text-base font-bold text-on-surface truncate">
+              {project.title}
+              {project.arabicTitle ? ` (${project.arabicTitle})` : ''}
+            </h3>
+            <p className="font-mono text-[11px] text-on-surface-variant">
+              {index + 1} / {total} • {current?.caption}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close gallery"
+            className="w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 text-on-surface flex items-center justify-center transition-colors shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Active Screenshot */}
+        <div className="relative flex-1 min-h-0 bg-[#101412] flex items-center justify-center p-3 sm:p-5">
+          <img
+            key={current?.src}
+            src={current?.src}
+            alt={`${project.title} — ${current?.caption}`}
+            className="max-h-[58vh] w-auto object-contain rounded-xl shadow-2xl"
+          />
+
+          {total > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous screenshot"
+                onClick={() => onChangeIndex((index - 1 + total) % total)}
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 border border-white/20 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next screenshot"
+                onClick={() => onChangeIndex((index + 1) % total)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 border border-white/20 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Thumbnail Strip */}
+        <div className="px-4 py-3 bg-surface-container-low border-t border-outline-variant/50 flex items-center justify-center gap-2 overflow-x-auto no-scrollbar">
+          {screenshots.map((shot, idx) => (
+            <button
+              key={shot.src}
+              type="button"
+              onClick={() => onChangeIndex(idx)}
+              aria-label={`Show screenshot ${idx + 1}: ${shot.caption}`}
+              className={`shrink-0 w-11 h-16 rounded-lg overflow-hidden border-2 transition-all ${
+                idx === index
+                  ? 'border-primary scale-105 shadow-md'
+                  : 'border-transparent opacity-60 hover:opacity-100'
+              }`}
+            >
+              <img
+                src={shot.src}
+                alt={shot.caption}
+                className="w-full h-full object-cover object-center"
+              />
+            </button>
+          ))}
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function ExploreGitHubCard({ compact = false }: { compact?: boolean }) {
   return (
     <motion.a
       href={SITE_INFO.githubUrl}
       target="_blank"
       rel="noopener noreferrer"
-      whileHover={{ y: -5 }}
-      whileTap={{ scale: 0.985 }}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.99 }}
       transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-      className="w-full h-full p-6 sm:p-8 lg:p-10 rounded-2xl bg-gradient-to-br from-primary to-primary-dark text-white shadow-terra-lg hover:shadow-2xl border border-primary/25 transition-all duration-300 flex flex-col justify-between gap-8 group"
+      className={`w-full h-full rounded-2xl bg-gradient-to-br from-primary to-primary-dark text-white shadow-terra-lg hover:shadow-2xl border border-primary/25 transition-all duration-300 flex ${
+        compact
+          ? 'p-6 flex-col justify-between gap-8'
+          : 'p-6 sm:p-8 flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10'
+      } group`}
     >
-      <div className="flex flex-col gap-5">
-        <div className="flex items-center justify-between">
-          <div className="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center group-hover:rotate-6 transition-transform duration-300">
-            <Code2 className="w-6 h-6 text-white" />
+      <div className={`flex flex-col gap-4 ${compact ? '' : 'lg:flex-1'}`}>
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center group-hover:rotate-6 transition-transform duration-300 shrink-0">
+            <Code2 className="w-5 h-5 text-white" />
           </div>
           <span className="font-mono text-xs px-3 py-1 rounded-full bg-white/15 border border-white/20 font-semibold">
             Open Source
           </span>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <h3 className="font-display text-2xl sm:text-3xl font-bold leading-snug">
+        <div className="flex flex-col gap-2">
+          <h3 className={`font-display font-bold leading-snug ${compact ? 'text-2xl' : 'text-xl sm:text-2xl'}`}>
             Explore More Open Source Codebases
           </h3>
-          <p className="font-body text-sm sm:text-base text-primary-container leading-relaxed">
+          <p className="font-body text-sm text-primary-container leading-relaxed max-w-2xl">
             Browse additional Dart repositories, Flutter UI experiments, state management architectures, and coursework projects on my GitHub profile.
           </p>
         </div>
@@ -381,7 +590,11 @@ function ExploreGitHubCard() {
         </div>
       </div>
 
-      <div className="pt-4 border-t border-white/20 flex items-center justify-between">
+      <div
+        className={`flex items-center justify-between gap-4 shrink-0 ${
+          compact ? 'pt-4 border-t border-white/20' : ''
+        }`}
+      >
         <span className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-lowest text-primary font-label text-xs sm:text-sm font-bold shadow-md group-hover:bg-surface-container-low transition-colors">
           <Github className="w-4 h-4" />
           <span>github.com/dev-momensalman</span>

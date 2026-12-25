@@ -15,7 +15,8 @@
 
 ## Published Applications on Google Play
 - [Khaleek Momen (خليك مؤمن) on Google Play](https://play.google.com/store/apps/details?id=com.islamicaudiohub.islamic_audio_hub&pli=1): Live production Android app with 100+ active users featuring Quran audio playback, prayer times, Adhan scheduling, live radio, offline-first Hive NoSQL caching, daily Azkar counters, and a Qibla compass with Arabic/English localization.
-- [Arduino Bluetooth Car (RC) on Google Play](https://play.google.com/store/apps/details?id=com.rccontroller.rc_controller): Live production Android robotics & IoT controller built with Flutter and Bluetooth Classic, featuring a zero-latency D-Pad, 4-speed PWM gearbox, E-STOP safety button, live Serial Terminal, and built-in Arduino C++ Watchdog firmware.
+- [Arduino Bluetooth Car (RC) on Google Play](https://play.google.com/store/apps/details?id=com.rccontroller.rc_controller): Live production Android robotics & IoT controller built with Flutter and Bluetooth Classic, featuring an animated 3D Arduino car Onboarding flow, zero-latency D-Pad, 4-speed PWM gearbox, E-STOP safety button, live Serial Terminal, Firebase Analytics & Crashlytics, AdMob monetization, and built-in Arduino C++ Watchdog firmware.
+- [Presenter (برزنتر) — Closed Testing on Google Play](https://play.google.com/apps/testing/com.momensalman.slideremote): Native Bluetooth HID wireless presentation remote built with Flutter and Kotlin (`com.momensalman.slideremote`) offering slide controls, circular stage timer (100% ad-free), touchpad mouse, phone keyboard, and media controls with zero PC software required and full Arabic/English support.
 
 ## Engineering Repositories
 - [IOT_Controller](https://github.com/dev-momensalman/IOT_Controller): Source code for Arduino Bluetooth Car (RC) — Flutter & Bluetooth Classic mobile controller for embedded robotics and DIY IoT builds.

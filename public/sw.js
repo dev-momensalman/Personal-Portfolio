@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'momen-portfolio-v2';
+const CACHE_VERSION = 'momen-portfolio-v3';
 const PRECACHE_URLS = [
   '/',
   '/index.html',

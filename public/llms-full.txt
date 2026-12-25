@@ -24,12 +24,18 @@ Momen Salman is a cross-platform mobile engineer with over 2 years of hands-on e
 
 ### 2. Arduino Bluetooth Car (RC) — IoT Smart Controller
 - **Status:** Live on Google Play Store (`com.rccontroller.rc_controller`) & Open Source on GitHub
-- **Stack:** Flutter, Dart, Bluetooth Classic, Provider, Google AdMob
-- **Architecture Highlights:** Bidirectional Bluetooth Classic serial communication bridging mobile UI commands with embedded hardware controllers (HC-05/HC-06/ESP32) featuring a zero-latency D-Pad, 4-speed PWM gearbox, E-STOP safety cutoff, live Serial Terminal, built-in Arduino C++ Watchdog firmware, R8 optimization, and Android 15/16 Edge-to-Edge support.
+- **Stack:** Flutter, Dart, Bluetooth Classic, Provider, Firebase Analytics & Crashlytics, Google AdMob
+- **Architecture Highlights:** Bidirectional Bluetooth Classic serial communication bridging mobile UI commands with embedded hardware controllers (HC-05/HC-06/ESP32) featuring an animated 4-step Onboarding with 3D Arduino car hero, zero-latency D-Pad, 4-speed PWM gearbox, E-STOP safety cutoff, live Serial Terminal, built-in Arduino C++ Watchdog firmware, R8 optimization, and Android 15/16 Edge-to-Edge support.
 - **Google Play:** https://play.google.com/store/apps/details?id=com.rccontroller.rc_controller
 - **GitHub:** https://github.com/dev-momensalman/IOT_Controller
 
-### 3. Weather App
+### 3. Presenter (برزنتر) — Wireless Bluetooth HID Remote
+- **Status:** Closed Testing on Google Play Store (`com.momensalman.slideremote`)
+- **Stack:** Flutter, Dart, Kotlin, Native Android BluetoothHidDevice, Foreground Service, Google AdMob
+- **Architecture Highlights:** Zero-server Bluetooth HID slide presenter, circular stage timer (100% ad-free), touchpad mouse, phone keyboard, and media/volume remote with full Arabic (RTL) & English localization, 4-step plain-language onboarding, and Android 15/16 Edge-to-Edge support.
+- **Closed Testing Opt-In:** https://play.google.com/apps/testing/com.momensalman.slideremote
+
+### 4. Weather App
 - **Status:** Open Source on GitHub
 - **Stack:** Flutter, Dart, BLoC, REST API, Clean Architecture
 - **Architecture Highlights:** Strict separation of domain use cases, repositories, and BLoC state streams with location-based live atmospheric forecasts and resilient offline error handling.

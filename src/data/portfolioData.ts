@@ -62,6 +62,11 @@ export interface CertificationItem {
   skills: string[];
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -75,7 +80,8 @@ export interface ProjectItem {
   tone: 'primary' | 'secondary';
   image?: string;
   imageAlt: string;
-  visualType: 'khaleek' | 'iot' | 'weather';
+  visualType: 'khaleek' | 'iot' | 'presenter' | 'weather';
+  screenshots?: ProjectScreenshot[];
   github?: string;
   demo?: string;
   demoLabel?: string;
@@ -406,22 +412,61 @@ export const PROJECTS: ProjectItem[] = [
     statusTag: 'Published on Google Play',
     badgeText: 'Google Play • Bluetooth',
     description:
-      'A published Flutter Bluetooth Classic controller for Arduino RC cars, robotics, and DIY IoT builds featuring a zero-latency D-Pad, 4-speed PWM gearbox, E-STOP safety cutoff, live Serial Terminal, and built-in Arduino C++ Watchdog firmware.',
-    tech: ['Flutter', 'Dart', 'Bluetooth', 'AdMob'],
+      'A published Flutter Bluetooth Classic controller for Arduino RC cars, robotics, and DIY IoT builds featuring an animated 3D Arduino car Onboarding flow, zero-latency D-Pad, 4-speed PWM gearbox, E-STOP safety cutoff, live Serial Terminal, Firebase Analytics & Crashlytics, and AdMob monetization.',
+    tech: ['Flutter', 'Dart', 'Bluetooth', 'Firebase & AdMob'],
     features: [
-      'Zero-latency D-Pad with E-STOP cutoff',
-      '4-speed PWM gearbox & trim for L298N',
-      'Real-time Bluetooth Serial Terminal',
-      'Built-in wiring guide & Watchdog C++ code',
+      'Zero-latency D-Pad with 4-speed PWM gearbox',
+      'Animated 4-step Onboarding with 3D Arduino car',
+      'L298N wiring guide, Serial Terminal & C++ code',
+      'Firebase Analytics, Crashlytics & AdMob ready',
     ],
     tone: 'secondary',
     image: `${import.meta.env.BASE_URL}iot-controller.webp`,
-    imageAlt: 'Arduino Bluetooth Car (RC) Flutter mobile app icon by Momen Salman',
+    imageAlt: 'Arduino Bluetooth Car (RC) Pixel 9 Pro showcase by Momen Salman',
     visualType: 'iot',
+    screenshots: [
+      { src: `${import.meta.env.BASE_URL}projects/iot/screen_01.webp`, caption: 'Control Deck' },
+      { src: `${import.meta.env.BASE_URL}projects/iot/screen_02.webp`, caption: 'Expert Gear Mode' },
+      { src: `${import.meta.env.BASE_URL}projects/iot/screen_03.webp`, caption: 'HC-05 & L298N Wiring' },
+      { src: `${import.meta.env.BASE_URL}projects/iot/screen_04.webp`, caption: 'Arduino C++ Code' },
+      { src: `${import.meta.env.BASE_URL}projects/iot/screen_05.webp`, caption: 'Custom Serial Terminal' },
+    ],
     github: 'https://github.com/dev-momensalman/IOT_Controller',
     demo: 'https://play.google.com/store/apps/details?id=com.rccontroller.rc_controller',
     demoLabel: 'Google Play Store',
     footerMeta: 'Live on Android',
+  },
+  {
+    id: 'presenter',
+    title: 'Presenter',
+    arabicTitle: 'برزنتر',
+    subtitle: 'Bluetooth HID Slide & PC Remote',
+    statusTag: 'Closed Testing • Google Play',
+    badgeText: 'Bluetooth HID • Zero PC App',
+    description:
+      'A native Bluetooth HID wireless presentation remote built with Flutter & Kotlin that turns Android phones into a slide clicker, stage timer, touchpad mouse, keyboard, and media controller — requiring zero PC software or Wi-Fi.',
+    tech: ['Flutter', 'Kotlin', 'Bluetooth HID', 'AdMob'],
+    features: [
+      'Slide controls & circular stage timer (ad-free)',
+      'Wireless touchpad mouse & phone keyboard',
+      'Native Bluetooth HID (zero laptop software)',
+      'Bilingual Arabic RTL / English + 4-step setup',
+    ],
+    tone: 'primary',
+    image: `${import.meta.env.BASE_URL}presenter-app.webp`,
+    imageAlt: 'Presenter (برزنتر) wireless Bluetooth HID presentation remote app preview by Momen Salman',
+    visualType: 'presenter',
+    screenshots: [
+      { src: `${import.meta.env.BASE_URL}projects/presenter/screen_01.webp`, caption: 'Slide Remote & Stage Timer' },
+      { src: `${import.meta.env.BASE_URL}projects/presenter/screen_02.webp`, caption: 'Touchpad & Phone Keyboard' },
+      { src: `${import.meta.env.BASE_URL}projects/presenter/screen_03.webp`, caption: 'Quick Shortcuts' },
+      { src: `${import.meta.env.BASE_URL}projects/presenter/screen_04.webp`, caption: 'Media & Volume Control' },
+      { src: `${import.meta.env.BASE_URL}projects/presenter/screen_05.webp`, caption: 'Bluetooth Pairing & Devices' },
+      { src: `${import.meta.env.BASE_URL}projects/presenter/screen_06.webp`, caption: '4-Step Guided Onboarding' },
+    ],
+    demo: 'https://play.google.com/apps/testing/com.momensalman.slideremote',
+    demoLabel: 'Join Closed Test',
+    footerMeta: 'Android • Native HID',
   },
   {
     id: 'weather-app',
@@ -539,7 +584,14 @@ export const CV_QUICK_OVERVIEW = {
       badge: 'Google Play • Bluetooth',
       linkLabel: 'Google Play',
       linkUrl: 'https://play.google.com/store/apps/details?id=com.rccontroller.rc_controller',
-      highlight: 'Zero-latency Bluetooth Classic robotics controller with 4-speed PWM gearbox, E-STOP, live Serial Terminal, AdMob monetization, and Watchdog Arduino C++ code.',
+      highlight: 'Zero-latency Bluetooth Classic robotics controller with animated 3D car Onboarding, 4-speed PWM gearbox, live Serial Terminal, Firebase & AdMob, and Watchdog Arduino C++ code.',
+    },
+    {
+      title: 'Presenter (برزنتر) — Bluetooth HID Slide Remote',
+      badge: 'Closed Testing • HID',
+      linkLabel: 'Closed Test',
+      linkUrl: 'https://play.google.com/apps/testing/com.momensalman.slideremote',
+      highlight: 'Native Kotlin + Flutter Bluetooth HID wireless slide clicker, stage timer, touchpad mouse, keyboard & media remote with zero PC software and bilingual AR/EN support.',
     },
   ] as CvProjectSummary[],
   education: {
