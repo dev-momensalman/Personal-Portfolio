@@ -373,7 +373,10 @@ function ProjectVisual({
     );
   }
 
-  const isFeatureGraphic = project.visualType === 'iot' || project.visualType === 'presenter';
+  const isFeatureGraphic =
+    project.visualType === 'khaleek' ||
+    project.visualType === 'iot' ||
+    project.visualType === 'presenter';
   const hasGallery = Boolean(project.screenshots?.length);
   const bgClass =
     project.visualType === 'iot'
